@@ -1,0 +1,14 @@
+.field-intro,.field-panel {border:1px solid #a45b36;background:linear-gradient(135deg,#342218,#191411);padding:1.3rem;margin:1.2rem 0;color:#f2dcc0;}
+.field-intro>p:first-child,.field-panel>p:first-child {font-family:'Share Tech Mono',monospace;color:#d4a16a;letter-spacing:.12em;font-size:.85rem;}
+.field-link {display:inline-block;border:1px solid #a45b36;padding:.5rem .8rem;margin:.25rem .3rem .25rem 0;color:#d4a16a;text-decoration:none;font-family:'Share Tech Mono',monospace;}
+.field-link:hover {background:#a45b36;color:#191411;}
+.field-cover {width:100%;border:3px double #d4a16a;}
+.field-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1rem 0;}
+.field-gallery figure {margin:0;}
+.field-gallery img {width:100%;aspect-ratio:1;object-fit:cover;border:3px double #d4a16a;transition:filter .2s;}
+.field-gallery img:hover {filter:brightness(1.15);}
+.field-gallery figcaption {font-family:'Share Tech Mono',monospace;color:#d4a16a;font-size:.8rem;}
+.field-gallery .quarto-figure {margin:0;}
+.quarto-listing .card {background:#281b13;border:1px solid #a45b36;color:#f2dcc0;}
+@media(max-width:700px){.field-gallery{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:380px){.field-gallery{grid-template-columns:1fr;}}

@@ -1,0 +1,36 @@
+---
+title: "Wasteland Events"
+css: events.css
+listing:
+  id: listing
+  contents: events/*/index.qmd
+  type: grid
+  grid-columns: 2
+  sort: "date desc"
+  fields: [image, title, description, date]
+  image-height: 220px
+---
+
+::: {.field-intro}
+WASTELAND BROADCASTING NETWORK // 1100 AM
+
+## Wasteland Field Reports
+
+Documenting our adventures beyond the broadcast booth.
+:::
+
+## Recovered field reports
+
+::: {#listing}
+:::
+
+::: {.field-panel}
+### Upcoming expeditions:
+[Power Armor Festival](https://powerarmorfestival.com/), April 24-25
+
+
+[Gaming Community Expo](https://gcxevent.com/), July 23-25
+
+
+[Tune to 1600 AM — Community](community.qmd){.field-link}
+:::

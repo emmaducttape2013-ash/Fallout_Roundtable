@@ -1,0 +1,12 @@
+.rt-episode { background:linear-gradient(125deg,#42271b,#261b15); color:#f2dcc0; border:1px solid #815336; border-radius:8px; padding:1.2rem; margin:1rem 0; }
+.rt-episode[hidden] {display:none!important;}
+.rt-latest {border:2px solid #d4a16a; box-shadow:0 0 18px #d4a16a22;}
+.rt-episode-head {display:flex; align-items:center; gap:1rem;}
+.rt-episode-head img {width:clamp(60px,12vw,100px); aspect-ratio:1; object-fit:cover; border:1px solid #a47b4e; border-radius:4px;}
+.rt-episode h3 {color:#f2dcc0; margin:.3rem 0; font-family:Oswald,sans-serif; font-size:1.35rem;}
+.rt-signal,.rt-meta,#rt-count {font-family:'Share Tech Mono',monospace; color:#d4a16a; font-size:.85rem;}
+.rt-description {margin:1rem 0; overflow-wrap:anywhere;}
+.rt-episode audio {width:100%; display:block; color-scheme:dark;}
+#rt-search {width:100%; background:#100c09; color:#f2dcc0; border:1px solid #a47b4e; border-radius:5px; padding:.8rem; margin:.4rem 0;}
+#rt-search::placeholder {color:#d4a16a;}
+#rt-search:focus-visible {outline:2px solid #d4a16a;}

@@ -1,0 +1,13 @@
+```{=html}
+<section class="frequency-panel">
+<div class="frequency-kicker">OUTBOUND TRANSMISSIONS // MULTIPLE FREQUENCIES</div>
+<h2>Find Our Frequency</h2>
+<p>The wasteland is vast. Stay tuned wherever you listen.</p>
+<div class="frequency-grid">
+<a class="frequency-card" href="https://open.spotify.com/show/4XHn3CerhlCYselKJkNTNW" target="_blank" rel="noopener noreferrer"><i class="bi bi-spotify" aria-hidden="true"></i><span><strong>Spotify</strong><small>Listen & follow</small></span></a>
+<a class="frequency-card" href="https://podcasts.apple.com/us/podcast/the-fallout-roundtable/id1605537886" target="_blank" rel="noopener noreferrer"><i class="bi bi-apple" aria-hidden="true"></i><span><strong>Apple Podcasts</strong><small>Listen & subscribe</small></span></a>
+<a class="frequency-card" href="https://www.youtube.com/@TheFalloutRoundtable" target="_blank" rel="noopener noreferrer"><i class="bi bi-youtube" aria-hidden="true"></i><span><strong>YouTube</strong><small>Watch transmissions</small></span></a>
+<a class="frequency-card" href="https://feeds.megaphone.fm/ROBR8637619355" target="_blank" rel="noopener noreferrer"><i class="bi bi-rss" aria-hidden="true"></i><span><strong>RSS Feed</strong><small>Subscribe in your podcast app</small></span></a>
+</div>
+</section>
+```

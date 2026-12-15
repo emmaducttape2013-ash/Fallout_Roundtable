@@ -1,0 +1,34 @@
+---
+title: "Mojave Mayhem 2026"
+date: 2026-11-01
+# Replace the month-only date with the actual event date if desired.
+date-format: "MMMM YYYY"
+description: "Field Report 001 — Goodsprings, Nevada."
+image: images/cover.webp
+css: ../../events.css
+lightbox: true
+---
+
+[← Return to Wasteland Events](../../events.qmd){.field-link}
+
+::: {.field-intro}
+FIELD REPORT 001 // DECLASSIFIED
+
+GOODSPRINGS, NEVADA • NOVEMBER 2026
+:::
+
+![](images/cover.webp){.field-cover fig-alt="Mojave Mayhem field report cover placeholder"}
+
+## Mission report
+
+The Roundtable ventures into the Mojave for a celebration of Fallout, cosplay and community.
+
+## Recovered photographs
+
+{{< include _gallery.qmd >}}
+
+## Recovered holotapes
+
+Mojave Mayhem Deep Dive — find the associated episode in [Transmissions](../../episodes.qmd).
+
+[Tune to 1600 AM — Community](../../community.qmd){.field-link}

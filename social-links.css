@@ -1,0 +1,138 @@
+/* Wasteland communications */
+.frequency-panel { background: linear-gradient(135deg,#352219,#191411); border: 1px solid #a45b36; padding: clamp(16px,3vw,28px); margin: 30px 0; color: #f2dcc0; }
+.frequency-kicker { font-family: "Share Tech Mono",monospace; color:#d4a16a; letter-spacing:2px; font-size:.85rem; }
+.frequency-panel h2 { font-family: "Oswald",sans-serif; text-transform:uppercase; color:#d4a16a; margin: 16px 0; }
+.frequency-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:12px; }
+.frequency-card { display:flex; align-items:center; gap:16px; padding:16px; border:1px solid #815336; background:#281b13; color:#f2dcc0; text-decoration:none; transition:background .2s,border-color .2s; }
+.frequency-card:hover,.frequency-card:focus-visible { background:#42291b; border-color:#d4a16a; color:#f2dcc0; text-decoration:none; }
+.frequency-card:focus-visible { outline:2px solid #d4a16a; outline-offset:3px; }
+.frequency-card i { font-size:1.7rem; color:#d4a16a; }
+.frequency-card strong,.frequency-card small { display:block; }
+.frequency-card small { color:#d4a16a; font-size:.85rem; margin-top:4px; }
+.nav-footer { border-top:1px solid #a45b36; background:#191411; }
+.nav-footer a { color:#d4a16a !important; text-decoration:none; }
+.nav-footer a:hover { text-decoration:underline; }
+
+/* ========================================
+   WASTELAND BROADCASTING NETWORK FOOTER
+   ======================================== */
+
+.nav-footer {
+    display: flex !important;
+    justify-content: center !important;
+    background: #191411;
+    border-top: 1px solid #a45b36;
+    padding: 36px 20px;
+}
+
+.nav-footer-left,
+.nav-footer-right {
+    display: none !important;
+}
+
+.nav-footer-center {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    text-align: center;
+}
+
+.wbn-footer {
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Podcast branding */
+
+.footer-brand {
+    font-family: "Oswald", sans-serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #f2dcc0;
+    margin-bottom: 8px;
+}
+
+.footer-network {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    color: #d4a16a;
+    margin-bottom: 24px;
+}
+
+/* Platform links */
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 24px;
+    margin: 14px 0;
+}
+
+.footer-links a {
+    color: #d4a16a !important;
+    font-family: "Roboto Slab", serif;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color 0.2s, text-shadow 0.2s;
+}
+
+.footer-links a:hover {
+    color: #f2dcc0 !important;
+    text-shadow: 0 0 8px #d4a16a88;
+}
+
+/* End of broadcast */
+
+.footer-divider {
+    width: 80%;
+    max-width: 600px;
+    height: 1px;
+    margin: 24px auto 18px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #a45b36,
+        transparent
+    );
+}
+
+.footer-disclaimer {
+    color: #f2dcc0;
+    font-size: 0.8rem;
+    margin-bottom: 12px;
+}
+
+.footer-signoff {
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.8rem;
+    letter-spacing: 3px;
+    color: #a48a70;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .footer-brand {
+        font-size: 1.4rem;
+    }
+
+    .footer-network {
+        font-size: 0.7rem;
+        letter-spacing: 1px;
+    }
+
+    .footer-links {
+        gap: 12px 18px;
+    }
+
+    .nav-footer {
+        padding: 28px 16px;
+    }
+}

@@ -1,0 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto+Slab:wght@400;500&family=Share+Tech+Mono&display=swap');
+:root { --radio-black:#191411; --mahogany:#421c13; --copper:#a45b36; --gold:#d4a16a; --cream:#f2dcc0; }
+body {background:var(--radio-black);color:var(--cream);font-family:'Roboto Slab',Georgia,serif;}
+h1,h2,h3,.navbar-brand {font-family:Oswald,'Arial Narrow',sans-serif;text-transform:uppercase;color:var(--cream);}
+h2 {color:var(--gold);border-bottom:1px solid var(--copper);}
+a {color:var(--gold);}
+a:hover {color:var(--cream);}
+.navbar {border-bottom:2px solid var(--copper);}
+.hero {display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:2rem;padding:clamp(1.5rem,5vw,4rem);background:radial-gradient(ellipse at top right,#75402a,var(--mahogany) 55%,var(--radio-black));border:1px solid var(--copper);}
+.hero h1 {font-size:clamp(2.5rem,5vw,5rem);line-height:1.05;margin:.5rem 0 1.5rem;}
+.hero-logo {width:100%;max-width:420px;box-shadow:0 12px 35px #0008;}
+.hero .quarto-figure {margin:0;}
+.eyebrow,.radio-dial {font-family:'Share Tech Mono',monospace;color:var(--gold);letter-spacing:.08em;}
+.radio-button {display:inline-block;padding:.65rem 1rem;margin:.25rem .4rem .25rem 0;background:var(--gold);color:var(--radio-black);text-decoration:none;font-family:Oswald,sans-serif;text-transform:uppercase;border:1px solid var(--gold);}
+.radio-button.outline {background:transparent;color:var(--cream);}
+.radio-button:hover {background:var(--cream);color:var(--radio-black);}
+.radio-dial {text-align:center;padding:1.3rem .5rem .6rem;border:1px solid var(--copper);background:repeating-linear-gradient(90deg,var(--gold) 0 1px,transparent 1px 12px) top 6px center / 90% 8px no-repeat;font-size:clamp(.65rem,2vw,1rem);}
+.panel {padding:1.5rem;border:1px solid var(--copper);background:#2b1e17;}
+.station-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0;}
+@media(max-width:760px){.hero,.station-grid{grid-template-columns:1fr;}.hero-logo{max-width:320px;}}

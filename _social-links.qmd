@@ -1,0 +1,14 @@
+```{=html}
+<section class="frequency-panel">
+<div class="frequency-kicker">1600 AM // WASTELAND COMMUNICATIONS</div>
+<h2>Establish Contact</h2>
+<p>Connect with fellow wastelanders beyond the broadcast.</p>
+<div class="frequency-grid">
+<a class="frequency-card" href="https://discord.gg/RHrsdd3d8" target="_blank" rel="noopener noreferrer"><i class="bi bi-discord" aria-hidden="true"></i><span><strong>Discord</strong><small>Join fellow wastelanders</small></span></a>
+<a class="frequency-card" href="https://instagram.com/thefalloutroundtable" target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram" aria-hidden="true"></i><span><strong>Instagram</strong><small>Photos and behind-the-scenes content</small></span></a>
+<a class="frequency-card" href="https://x.com/Falloutrtb" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitter-x" aria-hidden="true"></i><span><strong>X</strong><small>Updates from the Roundtable</small></span></a>
+<a class="frequency-card" href="https://twitch.tv/thefalloutroundtable" target="_blank" rel="noopener noreferrer"><i class="bi bi-twitch" aria-hidden="true"></i><span><strong>Twitch</strong><small>Live Thursday broadcasts</small></span></a>
+<a class="frequency-card" href="mailto:falloutrtb@gmail.com"><i class="bi bi-envelope" aria-hidden="true"></i><span><strong>Email</strong><small>Contact the Roundtable</small></span></a>
+</div>
+</section>
+```

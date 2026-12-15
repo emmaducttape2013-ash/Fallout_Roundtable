@@ -1,0 +1,7 @@
+```{=html}
+<article class="rt-episode rt-latest">
+<div class="rt-episode-head"><img src="images/logo.webp" alt="" loading="lazy"><div><div class="rt-signal">● LATEST TRANSMISSION</div><h3>Mojave Mayhem Deep Dive Stories &amp; Future Plans with Old Man Liver, Chipmunk, &amp; Mama Tess</h3><div class="rt-meta">Dec 11, 2026 • 1:32:06 • Explicit</div></div></div>
+<p class="rt-description">In this episode, The roundtable team hosts the annual post Mojave Mayhem discussion with a few friends, Old man liver, Chipmunk and Mama Tess. This episode gets insane, Enjoy!!!!!!</p>
+<audio controls preload="none" src="https://traffic.megaphone.fm/ROBR8644399514.mp3" aria-label="Mojave Mayhem Deep Dive Stories &amp; Future Plans with Old Man Liver, Chipmunk, &amp; Mama Tess"></audio>
+</article>
+```

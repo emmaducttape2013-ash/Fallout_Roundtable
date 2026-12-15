@@ -1,0 +1,7 @@
+{
+  "listingMap": {
+    "events.qmd": [
+      "events/*/index.qmd"
+    ]
+  }
+}

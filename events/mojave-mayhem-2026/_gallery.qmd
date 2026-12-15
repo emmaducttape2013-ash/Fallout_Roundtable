@@ -1,0 +1,24 @@
+::: {.field-gallery}
+![Phoenix and Maverick at Sandy Valley Ranch](images/IMG_5076.webp){group="event-photos"}
+
+![A True Wasteland Wedding!](images/IMG_5086.webp){group="event-photos"}
+
+![Sometimes, the Wasteland blesses us with a rainbow](images/IMG_5091.webp){group="event-photos"}
+
+![Spare caps, anyone?](images/IMG_5098.webp){group="event-photos"}
+
+![Finding a fellow Nuka-Cola afficiando](images/IMG_5109.webp){group="event-photos"}
+
+![Name a better combo: Fallout and Racing…I'll wait](images/IMG_5110.webp){group="event-photos"}
+
+![Enjoying The Newtrons performance!](images/IMG_5175.webp){group="event-photos"}
+
+![Fallout-themed Pinball Machines!](images/IMG_6866.webp){group="event-photos"}
+
+![SassyLady moderating a panel at Sandy Valley](images/IMG_6897.webp){group="event-photos"}
+
+![Method asking ALL of the important questions](images/IMG_6899.webp){group="event-photos"}
+
+![Wow, Power Armor really is tall!](images/IMG_6945.webp){group="event-photos"}
+
+:::

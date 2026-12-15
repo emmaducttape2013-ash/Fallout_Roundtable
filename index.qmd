@@ -1,0 +1,52 @@
+---
+page-layout: full
+---
+
+::: {.hero}
+::: {.hero-copy}
+[● WASTELAND BROADCASTING NETWORK]{.eyebrow}
+
+# Welcome to the Roundtable
+
+A Fallout franchise based show that focuses on taking a topic from the Fallout universe and digging into it for an hour.
+Sit with Maverick, Jaxxis, SassyLady, and some of the members of our wonderful community as we gather around the roundtable and talk. Join us the conversation has already started. 
+
+[Tune in](episodes.qmd){.radio-button} [Meet the crew](crew.qmd){.radio-button .outline}
+:::
+
+![](images/logo.webp){.hero-logo fig-alt="The Fallout Roundtable podcast logo"}
+:::
+
+{{< include _radio-tuner.qmd >}}
+
+{{< include _live-broadcast.qmd >}}
+
+## Latest transmission
+
+::: {.panel}
+[INCOMING BROADCAST]{.eyebrow}
+
+### The latest episode
+
+Your next adventure into the Fallout universe awaits.
+
+{{< include _latest-episode.qmd >}}
+[Explore all transmissions →](episodes.qmd)
+:::
+
+{{< include _podcast-links.qmd >}}
+
+::: {.station-grid}
+::: {.panel}
+### Transmissions
+Explore the [episode archive](episodes.qmd).
+:::
+::: {.panel}
+### The crew
+[Meet the hosts](crew.qmd) behind the microphones.
+:::
+::: {.panel}
+### The wasteland
+Explore [community events](events.qmd).
+:::
+:::

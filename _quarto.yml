@@ -1,0 +1,56 @@
+project:
+  type: website
+  pre-render:
+    - python3 update_episodes.py
+    - python3 update_crew.py
+    - python3 update_events.py
+website:
+  title: "The Fallout Roundtable"
+  navbar:
+    background: "#191411"
+    foreground: "#F2DCC0"
+    left:
+      - href: episodes.qmd
+        text: Transmissions
+      - href: crew.qmd
+        text: The Crew
+      - href: events.qmd
+        text: Wasteland Events
+      - href: community.qmd
+        text: Community
+  page-footer:
+    center: |
+      ```{=html}
+      <div class="wbn-footer">
+        <div class="footer-brand">THE FALLOUT ROUNDTABLE</div>
+        <div class="footer-network">WASTELAND BROADCASTING NETWORK // EST. 2022</div>
+        <div class="footer-links">
+          <a href="https://open.spotify.com/show/4XHn3CerhlCYselKJkNTNW" target="_blank" rel="noopener">Spotify</a>
+          <a href="https://podcasts.apple.com/us/podcast/the-fallout-roundtable/id1605537886" target="_blank" rel="noopener">Apple Podcasts</a>
+          <a href="https://www.youtube.com/@TheFalloutRoundtable" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://feeds.megaphone.fm/ROBR8637619355" target="_blank" rel="noopener">RSS Feed</a>
+        </div>
+        <div class="footer-links">
+          <a href="https://discord.gg/RHrsdd3d8" target="_blank" rel="noopener">Discord</a>
+          <a href="https://instagram.com/thefalloutroundtable" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://x.com/Falloutrtb" target="_blank" rel="noopener">X</a>
+          <a href="https://twitch.tv/thefalloutroundtable" target="_blank" rel="noopener">Twitch</a>
+          <a href="mailto:falloutrtb@gmail.com">Email</a>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-disclaimer">Independent Fallout fan podcast</div>
+        <div class="footer-signoff">— END OF TRANSMISSION —</div>
+      </div>
+      ```
+
+format:
+  html:
+    theme: darkly
+    css: 
+    - styles.css
+    - radio-tuner.css
+    - episodes.css
+    - crew.css
+    - live-broadcast.css
+    - social-links.css
+    toc: false
