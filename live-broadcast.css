@@ -1,0 +1,150 @@
+.live-broadcast {
+    background: linear-gradient(135deg, #352219, #191411);
+    border: 1px solid #a45b36;
+    padding: 24px;
+    margin: 30px 0;
+}
+
+.broadcast-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-family: "Share Tech Mono", monospace;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: #d4a16a;
+}
+
+.live-broadcast h2 {
+    font-family: "Oswald", sans-serif;
+    text-transform: uppercase;
+    color: #f2dcc0;
+    margin-top: 20px;
+}
+
+.broadcast-schedule {
+    font-family: "Share Tech Mono", monospace;
+    letter-spacing: 2px;
+    color: #d4a16a;
+}
+
+#roundtable-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    min-height: 300px;
+    background: #100d09;
+    border: 2px solid #d4a16a;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+#broadcast-message {
+    margin: 18px 0;
+    color: #f2dcc0;
+}
+
+.broadcast-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.broadcast-links a {
+    border: 1px solid #a45b36;
+    padding: 10px 16px;
+    color: #d4a16a;
+    font-family: "Share Tech Mono", monospace;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.broadcast-links a:hover {
+    background: #a45b36;
+    color: #f2dcc0;
+}
+
+.broadcast-online {
+    color: #ffb66c;
+    animation: broadcast-glow 2s infinite;
+}
+
+.broadcast-offline {
+    color: #a48a70;
+}
+
+@keyframes broadcast-glow {
+    0%, 100% {
+        text-shadow: 0 0 4px #ffb66c;
+    }
+    50% {
+        text-shadow: 0 0 14px #ffb66c;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .broadcast-online {
+        animation: none;
+    }
+}
+
+/* Custom offline broadcast screen */
+.broadcast-screen {
+    position: relative;
+    width: 100%;
+}
+
+/* Keep the player mounted so it can receive online events. */
+#roundtable-player.player-offline {
+    visibility: hidden;
+}
+
+#offline-screen[hidden] { display: none; }
+
+#offline-screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(5px, 1vw, 12px);
+    padding: 16px;
+    box-sizing: border-box;
+    background: radial-gradient(ellipse at center, #251a12, #100d09 75%);
+    border: 2px solid #d4a16a;
+    text-align: center;
+    overflow: hidden;
+}
+.offline-tower {
+    width: clamp(40px, 8vw, 90px);
+    max-height: 24%;
+    color: #d4a16a;
+    filter: drop-shadow(0 0 8px #d4a16a55);
+}
+.offline-title {
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(1.3rem, 3vw, 2.5rem);
+    color: #d4a16a;
+    letter-spacing: 3px;
+}
+.offline-subtitle, .offline-schedule {
+    font-family: "Share Tech Mono", monospace;
+    color: #d4a16a;
+    letter-spacing: 2px;
+    font-size: 0.85rem;
+}
+.offline-wave {
+    width: 75%;
+    max-width: 500px;
+    max-height: 12%;
+    color: #a47b4e;
+}
+#offline-screen p { color: #f2dcc0; margin: 0; }
+#offline-screen::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(to bottom, transparent 0px, transparent 3px, rgba(212,161,106,0.035) 3px, rgba(212,161,106,0.035) 4px);
+    pointer-events: none;
+}
