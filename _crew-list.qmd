@@ -90,17 +90,31 @@
 </details></div></article>
 <article class="crew-card"><img class="crew-portrait" src="images/crew/romer.webp" alt="Romer" /><div class="crew-details">
 <div class="crew-file">PERSONNEL FILE 004</div><h3>Romer</h3><div class="crew-role">Podcast Member</div>
+<p class="crew-motto">“Alright, let’s get this done! Ooooo… Shiny!”</p>
 <div class="crew-special-tiles" aria-label="SPECIAL summary">
-<div title="Strength"><span>S</span><strong>–</strong></div>
-<div title="Perception"><span>P</span><strong>–</strong></div>
-<div title="Endurance"><span>E</span><strong>–</strong></div>
-<div title="Charisma"><span>C</span><strong>–</strong></div>
-<div title="Intelligence"><span>I</span><strong>–</strong></div>
-<div title="Agility"><span>A</span><strong>–</strong></div>
-<div title="Luck"><span>L</span><strong>–</strong></div>
+<div title="Strength"><span>S</span><strong>6</strong></div>
+<div title="Perception"><span>P</span><strong>5</strong></div>
+<div title="Endurance"><span>E</span><strong>7</strong></div>
+<div title="Charisma"><span>C</span><strong>6</strong></div>
+<div title="Intelligence"><span>I</span><strong>6</strong></div>
+<div title="Agility"><span>A</span><strong>7</strong></div>
+<div title="Luck"><span>L</span><strong>3</strong></div>
 </div><details class="crew-dossier"><summary>ACCESS FULL PERSONNEL FILE</summary>
 <h4>S.P.E.C.I.A.L. ASSESSMENT</h4>
-<p class="crew-status">AWAITING PERSONNEL ASSESSMENT</p>
+<div class="crew-stat"><span>Strength</span><div class="crew-stat-bar" aria-hidden="true"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span><span></span><span></span><span></span></div><strong>6/10</strong></div>
+<div class="crew-stat"><span>Perception</span><div class="crew-stat-bar" aria-hidden="true"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span><span></span><span></span><span></span><span></span></div><strong>5/10</strong></div>
+<div class="crew-stat"><span>Endurance</span><div class="crew-stat-bar" aria-hidden="true"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span><span></span><span></span></div><strong>7/10</strong></div>
+<div class="crew-stat"><span>Charisma</span><div class="crew-stat-bar" aria-hidden="true"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span><span></span><span></span><span></span></div><strong>6/10</strong></div>
+<div class="crew-stat"><span>Intelligence</span><div class="crew-stat-bar" aria-hidden="true"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span><span></span><span></span><span></span></div><strong>6/10</strong></div>
+<div class="crew-stat"><span>Agility</span><div class="crew-stat-bar" aria-hidden="true"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span><span></span><span></span></div><strong>7/10</strong></div>
+<div class="crew-stat"><span>Luck</span><div class="crew-stat-bar" aria-hidden="true"><span class="filled"></span><span class="filled"></span><span class="filled"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><strong>3/10</strong></div>
+<p class="crew-status">● ASSESSMENT COMPLETE — 40/40</p>
+<h4>WASTELAND PROFILE</h4><dl class="crew-profile">
+<dt>Faction</dt><dd>Independent Wastelander</dd>
+<dt>Favorite game</dt><dd>Fallout 3</dd>
+<dt>Nuka Flavor of Choice</dt><dd>Nuka Quantum</dd>
+<dt>Radio song</dt><dd>Ain’t That A Kick In The Head</dd>
+</dl>
 </details></div></article>
 <article class="crew-card"><img class="crew-portrait" src="images/crew/suliore.webp" alt="Suliore" /><div class="crew-details">
 <div class="crew-file">PERSONNEL FILE 005</div><h3>Suliore</h3><div class="crew-role">Podcast Member</div>
