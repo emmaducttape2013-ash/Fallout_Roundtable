@@ -1230,6 +1230,54 @@ ul.task-list li input[type="checkbox"] {
 #wbn-archive .wa-reset{font-size:.8rem;min-height:40px}
 @media(max-width:520px){#wbn-archive .wa-file{grid-template-columns:35px minmax(0,1fr);gap:7px 10px}#wbn-archive .wa-state{grid-column:2;text-align:left}#wbn-archive .wa-code-row button{width:100%}#wbn-archive .wa-fields{grid-template-columns:1fr;gap:2px}#wbn-archive .wa-fields dd{margin-bottom:7px}}
 @media(prefers-reduced-motion:reduce){#wbn-archive .wa-meter>span{transition:none}}
+/* Mobile classified archive improvements */
+@media (max-width: 600px) {
+
+  /* Reduce the outer terminal padding */
+  .wbn-terminal:has(#wt-classified:not([hidden])) {
+    padding: 6px;
+  }
+
+  .wbn-terminal:has(#wt-classified:not([hidden])) .wt-screen {
+    padding: 8px;
+  }
+
+  /* Widen the classified archive */
+  #wbn-archive {
+    padding: 8px;
+  }
+
+  /* Reduce padding around the opened file */
+  #wbn-archive .wa-panel {
+    padding: 6px;
+  }
+
+  /* Give the recovered document more room */
+  #wbn-archive .wa-paper {
+    width: 100%;
+    padding: 14px 10px;
+    border-width: 3px;
+    letter-spacing: normal;
+  }
+
+  /* Improve document readability */
+  #wbn-archive .wa-paper h3 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+  }
+
+  #wbn-archive .wa-paper p,
+  #wbn-archive .wa-paper li {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    letter-spacing: normal;
+  }
+
+  /* Reduce spacing around the diner menu */
+  #wbn-archive .wa-menu {
+    padding: 8px;
+  }
+}
 </style>
 <div id="wbn-archive">
   <div class="wa-top"><span>WBN // SECURE ARCHIVE</span><span>● RECEIVER ONLINE</span></div>
