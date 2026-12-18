@@ -1,0 +1,294 @@
+```{=html}
+<style>
+#wbn-archive{--wa-green:#a8c77b;--wa-gold:#d5a34f;--wa-paper:#e8dfc8;--wa-ink:#263022;max-width:840px;margin:auto;padding:clamp(12px,3vw,26px);background:linear-gradient(140deg,#343c2d,#171e15 73%);border:1px solid #737d59;box-shadow:inset 0 0 0 4px #171b14,inset 0 0 0 5px #56604a;color:var(--wa-paper);font-family:"Share Tech Mono",monospace}
+#wbn-archive *{box-sizing:border-box}
+#wbn-archive [hidden]{display:none!important}
+#wbn-archive h2{font:600 clamp(1.5rem,4vw,2.35rem) Oswald,sans-serif;color:var(--wa-paper);margin:16px 0 8px;border:0}
+#wbn-archive h3{font:600 clamp(1.2rem,3vw,1.7rem) Oswald,sans-serif;color:inherit;margin:0 0 10px;border:0}
+#wbn-archive h4{margin:16px 0 6px;font-size:1rem;color:inherit}
+#wbn-archive p{line-height:1.6}
+#wbn-archive .wa-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--wa-green);font-size:.78rem;letter-spacing:.07em;padding:0 0 12px;border-bottom:1px solid #606b51}
+#wbn-archive .wa-note{font-size:.85rem;color:#b8bba7}
+#wbn-archive .wa-progress{margin:18px 0;display:grid;gap:8px}
+#wbn-archive .wa-meter{height:9px;background:#131a11;border:1px solid #637451}
+#wbn-archive .wa-meter>span{display:block;height:100%;background:var(--wa-green);transition:width .2s ease}
+#wbn-archive .wa-list{display:grid;gap:9px}
+#wbn-archive button{font:inherit;color:var(--wa-paper);background:#242d21;border:1px solid #71815e;padding:12px 14px;min-height:44px;cursor:pointer;overflow-wrap:anywhere}
+#wbn-archive button:hover:not(:disabled){background:#37482c;border-color:var(--wa-green)}
+#wbn-archive button:focus-visible,#wbn-archive input:focus-visible,#wbn-archive a:focus-visible{outline:2px solid var(--wa-gold);outline-offset:3px}
+#wbn-archive .wa-file{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;text-align:left;gap:12px;width:100%}
+#wbn-archive .wa-file[aria-expanded="true"]{border-color:var(--wa-gold);box-shadow:inset 3px 0 var(--wa-gold)}
+#wbn-archive .wa-number{font-size:1.05rem;color:var(--wa-gold);font-weight:bold}
+#wbn-archive .wa-file strong{display:block;color:var(--wa-paper);text-transform:uppercase;font-weight:bold;font-size:1rem;line-height:1.3}
+#wbn-archive .wa-file small{display:block;margin-top:3px;color:#b8bba7;font-size:.82rem}
+#wbn-archive .wa-state{font-size:.75rem;color:var(--wa-gold);text-align:right}
+#wbn-archive .wa-file.unlocked .wa-state{color:var(--wa-green)}
+#wbn-archive .wa-file.pending{opacity:.68}
+#wbn-archive .wa-file.pending .wa-state{color:#c8c6ae}
+#wbn-archive .wa-panel{margin-top:18px;border:1px solid #6b7a56;background:#121a10;padding:clamp(12px,3vw,22px)}
+#wbn-archive .wa-field-label{display:block;color:var(--wa-gold);font-size:.8rem;margin-bottom:6px}
+#wbn-archive .wa-clue{border-left:3px solid var(--wa-gold);background:#262d20;padding:12px 15px;margin:16px 0}
+#wbn-archive .wa-clue p{margin:4px 0}
+#wbn-archive a{color:var(--wa-green);text-decoration:underline}
+#wbn-archive .wa-code-row{display:flex;flex-wrap:wrap;gap:10px}
+#wbn-archive input{flex:1 1 200px;min-width:0;width:100%;padding:12px;background:#0e160e;color:var(--wa-paper);border:1px solid #758461;font:inherit;text-transform:uppercase}
+#wbn-archive .wa-primary{color:#192416;background:var(--wa-green);border-color:var(--wa-green);font-weight:bold;flex:0 1 auto}
+#wbn-archive .wa-primary:hover:not(:disabled){background:#c2dc99;color:#192416}
+#wbn-archive .wa-message{color:#e3a185;min-height:1.4em;font-size:.9rem;margin:10px 0 0}
+#wbn-archive .wa-paper{background:linear-gradient(145deg,#f0e6ce,#e0d2b1);color:var(--wa-ink);border:4px double #94835d;padding:clamp(15px,4vw,28px);margin-top:18px;position:relative;font-family:"Share Tech Mono",monospace;overflow-wrap:anywhere}
+#wbn-archive .wa-paper-header{display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:10px;border-bottom:2px solid #8a7e5a;padding-bottom:12px;margin-bottom:16px;color:#514b33}
+#wbn-archive .wa-paper-header .wa-reference{font-size:.76rem;letter-spacing:.1em}
+#wbn-archive .wa-stamp{display:inline-block;color:#863e28;border:2px solid #863e28;letter-spacing:.08em;font-size:.78rem;font-weight:bold;padding:4px 7px;transform:rotate(-3deg)}
+#wbn-archive .wa-paper h3{font-size:clamp(1.5rem,4vw,2.5rem);color:#263022}
+#wbn-archive .wa-paper h4{font-size:.95rem;color:#6c4c2c;text-transform:uppercase;letter-spacing:.05em}
+#wbn-archive .wa-paper p{margin:8px 0 13px;color:#263022}
+#wbn-archive .wa-fields{display:grid;grid-template-columns:minmax(90px,auto) 1fr;gap:5px 14px;border-top:1px solid #a19472;border-bottom:1px solid #a19472;padding:12px 0;margin:16px 0;font-size:.9rem}
+#wbn-archive .wa-fields dt{color:#78603d;font-weight:bold;margin:0}
+#wbn-archive .wa-fields dd{margin:0}
+#wbn-archive .wa-paper .wa-checklist{padding-left:1.4rem;font-size:.9rem}
+#wbn-archive .wa-paper .wa-checklist li{padding:3px 0}
+#wbn-archive .wa-menu{border:2px solid #5e6847;text-align:center;margin:16px 0;padding:15px;background:#e9dfc3}
+#wbn-archive .wa-menu-title{font:700 clamp(1.5rem,5vw,2.8rem) Georgia,serif;color:#39462c;line-height:1.15;margin:6px 0}
+#wbn-archive .wa-menu-item{text-align:left;padding:12px 0;border-top:1px dashed #8a805f}
+#wbn-archive .wa-menu-item strong{display:block;font:700 1.15rem Georgia,serif;color:#6e3d2a}
+#wbn-archive .wa-menu-item p{font-size:.9rem;margin:5px 0}
+#wbn-archive .wa-paper-footer{font-size:.76rem;border-top:1px solid #9d8d69;padding-top:12px;margin-top:20px;color:#70593a}
+#wbn-archive .wa-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:18px}
+#wbn-archive .wa-reset{font-size:.8rem;min-height:40px}
+@media(max-width:520px){#wbn-archive .wa-file{grid-template-columns:35px minmax(0,1fr);gap:7px 10px}#wbn-archive .wa-state{grid-column:2;text-align:left}#wbn-archive .wa-code-row button{width:100%}#wbn-archive .wa-fields{grid-template-columns:1fr;gap:2px}#wbn-archive .wa-fields dd{margin-bottom:7px}}
+@media(prefers-reduced-motion:reduce){#wbn-archive .wa-meter>span{transition:none}}
+</style>
+<div id="wbn-archive">
+  <div class="wa-top"><span>WBN // SECURE ARCHIVE</span><span>● RECEIVER ONLINE</span></div>
+  <h2>Classified Files</h2>
+  <p>Recovered intelligence from across the wasteland. Choose a file, follow its clue, and enter the recovered access code to reveal the dossier.</p>
+  <div class="wa-progress">
+    <div id="wa-count" class="wa-note" role="status"></div>
+    <div class="wa-meter" aria-hidden="true"><span id="wa-meter-fill" style="width:0"></span></div>
+  </div>
+  <div id="wa-file-list" class="wa-list" aria-label="Recovered files"></div>
+  <section id="wa-panel" class="wa-panel" aria-labelledby="wa-title" hidden>
+    <h3 id="wa-title" tabindex="-1"></h3>
+    <p id="wa-summary"></p>
+    <div id="wa-locked" hidden>
+      <div class="wa-clue">
+        <span class="wa-field-label">RECOVERED CLUE</span>
+        <p id="wa-clue"></p>
+        <a id="wa-clue-link" hidden></a>
+        <button type="button" id="wa-clue-jump" hidden>OPEN RELATED FILE</button>
+      </div>
+      <form id="wa-form">
+        <label class="wa-field-label" for="wa-code">AUTHORIZATION CODE</label>
+        <div class="wa-code-row">
+          <input id="wa-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="70" required placeholder="Enter recovered code">
+          <button type="submit" class="wa-primary">DECRYPT FILE →</button>
+        </div>
+      </form>
+      <p id="wa-message" class="wa-message" role="status"></p>
+    </div>
+    <p id="wa-pending" class="wa-note" hidden>SIGNAL NOT YET RECOVERED — check back after a future Roundtable broadcast.</p>
+    <article id="wa-paper" class="wa-paper" hidden></article>
+  </section>
+  <div class="wa-footer">
+    <span class="wa-note">Unlocks are remembered on this browser when storage is available.</span>
+    <button type="button" class="wa-reset" id="wa-reset">RESET ARCHIVE PROGRESS</button>
+  </div>
+  <noscript><p>Enable JavaScript to access the recovered files.</p></noscript>
+</div>
+<script>
+(() => {
+  const root=document.getElementById('wbn-archive');
+  if(!root)return;
+  const get=id=>root.querySelector('#'+id);
+  // EDIT FILES HERE. All dossiers are fictional fan-experience content.
+  // This is a game, not secure access control. Do not put private material here.
+  const files=[
+    {
+      id:'001',title:'Project Roundtable',type:'Founding network brief',released:true,code:'540',
+      summary:'The first surviving record of a civilian broadcast network.',
+      clue:'Every signal has a starting point. Return to the Roundtable home frequency and recover its three digits.',
+      link:{href:'index.html',label:'Tune to the home station ↗'},
+      doc:{title:'Project Roundtable',fields:[['Issuing office','Wasteland Broadcasting Network'],['Distribution','Civilian listeners'],['Subject','Restoration of communications']],
+        sections:[
+          {heading:'Mission directive',text:'Restore the lines of communication between isolated wastelanders. Broadcast questions, stories, differing opinions, and whatever useful information can be recovered along the way.'},
+          {heading:'Archive orientation',text:'This archive holds field reports, unusual transmissions, and records recovered from across the network. Codes may be found on the website or announced during a future broadcast.'},
+          {heading:'Special notice',text:'New transmissions suggest that a second kind of operation is being assembled. The equipment list is unusual: a frying pan, a research notebook, and an alarming quantity of coffee.'}
+        ],
+        footer:'NETWORK DIRECTIVE // Keep your radio tuned.'}
+    },
+    {
+      id:'002',title:'Operation Mojave',type:'Recovered expedition report',released:true,code:'MOJAVE MAYHEM',
+      summary:'Field intelligence recovered from the 2026 desert gathering.',
+      clue:'Check the recovered field reports in Wasteland Events. The name of the 2026 Mojave gathering is your access code (two words).',
+      link:{href:'events/mojave-mayhem-2026/index.html',label:'Inspect the Mojave field report ↗'},
+      doc:{title:'Operation Mojave',fields:[['Region','Mojave'],['Record','2026 recovered field report'],['Attachments','Public photo archive']],
+        sections:[
+          {heading:'Field report',text:'The broadcasting network has recovered a collection of photographic records from Mojave Mayhem. The images document a gathering of wasteland enthusiasts in the desert.'},
+          {heading:'Unconfirmed observation',text:'An unsigned note in the fictional archive describes a possible mobile food service. It contains only a short instruction: “When in doubt, ask the cook.” The note’s authenticity remains unverified.'},
+          {heading:'Recovered evidence',text:'The original public photographs are available in the Wasteland Events field report.'}
+        ],
+        link:{href:'events/mojave-mayhem-2026/index.html',label:'View recovered photographs'},
+        footer:'FIELD ARCHIVE // Fictional framing for the real community event.'}
+    },
+    {
+      id:'003',title:'Project Phoenix',type:'Scientist personnel record',released:true,code:'PHOENIX',
+      summary:'A scientist’s departure from an unnamed Vault, and an unexpected new assignment.',
+      clue:'Search the crew dossiers for the resident scientist. Her callsign is your authorization code.',
+      link:{href:'crew.html',label:'Inspect personnel dossiers ↗'},
+      doc:{title:'Project Phoenix',fields:[['Subject','Phoenix'],['Profession','Scientist'],['Previous assignment','Vault research division'],['Separation status','Invited to part ways'],['Current location','Undisclosed dining establishment']],
+        sections:[
+          {heading:'Personnel incident summary',text:'The subject and Vault leadership reached an irreconcilable difference of opinion regarding her research. Following a rather emphatic invitation to pursue other opportunities, Phoenix departed the Vault.'},
+          {heading:'New assignment',text:'A hardened wastelander and diner proprietor encountered the scientist outside. An unexpected partnership may be forming. The proprietor knows how to keep people fed; the scientist has theories about practically everything.'},
+          {heading:'Recovered laboratory note',text:'Six lines were found in the scientist’s notebook. Their first letters may be significant.',lines:[
+            'Caffeine supplies require immediate attention.',
+            'Observe all ingredients before beginning an experiment.',
+            'Food is not a substitute for proper laboratory controls.',
+            'Further testing should involve a clean frying pan.',
+            'Every good hypothesis deserves a second tasting.',
+            'Even a scientist knows not to argue with the cook.'
+          ]}
+        ],
+        footer:'PERSONNEL ARCHIVE // Further research pending.'}
+    },
+    {
+      id:'004',title:'The Roundtable Diner',type:'Intercepted menu / coming attraction',released:true,code:'COFFEE',
+      summary:'Two unlikely co-workers. One kitchen. An incoming culinary broadcast.',
+      clue:'The scientist left a six-line laboratory note in Project Phoenix. Read its first letters from top to bottom to recover the diner’s authorization code.',
+      jump:'003',
+      doc:{title:'The Roundtable Diner',fields:[['Status','Incoming spin-off broadcast'],['Proprietor','Hardened wastelander'],['Research staff','Phoenix'],['Specialty','Wasteland-inspired cooking']],
+        sections:[
+          {heading:'Incoming broadcast',text:'A hardened wastelander runs a diner in the wastes. When she encounters a scientist who has been invited to leave her Vault, an unlikely culinary partnership begins.'},
+          {heading:'Recovered production note',text:'Together they’ll try their hand at food from the wasteland. Expect recipes, questionable hypotheses, practical survival wisdom, and the occasional spirited disagreement over how much seasoning is enough.'}
+        ],
+        menu:{title:'The Roundtable Diner',subtitle:'PROVISIONAL MENU • SUBJECT TO FIELD TESTING',items:[
+          ['The Wastelander’s Special','A hearty survivor-style meal: the proprietor’s territory.'],
+          ['Phoenix’s Experimental Pie','A pastry hypothesis in need of a few willing taste testers.'],
+          ['Bunker Breakfast','A diner classic imagined for a long day in the wastes.'],
+          ['Coffee, Definitely Not Optional','The scientist insists this belongs in its own nutritional category.']
+        ],note:'Placeholder menu concepts — not confirmed episode recipes.'},
+        footer:'COMING SOON // Actual show details and recipes to be announced by the hosts.'}
+    },
+    {
+      id:'005',title:'The Lost Transmission',type:'Unrecovered audio record',released:false,
+      summary:'A broadcast fragment has been detected. Contents have not yet been recovered.'
+    },
+    {
+      id:'006',title:'Signal Unknown',type:'Origin undetermined',released:false,
+      summary:'An unidentified signal is waiting for further investigation.'
+    }
+  ];
+  const normalize=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const available=files.filter(f=>f.released&&normalize(f.code));
+  const storageKey='wbn-classified-unlocked-v1';
+  let unlocked=new Set(), selected=null;
+  try {
+    const saved=JSON.parse(localStorage.getItem(storageKey)||'[]');
+    if(Array.isArray(saved))unlocked=new Set(saved.filter(id=>available.some(f=>f.id===id)));
+  }catch{}
+  function persist(){try{localStorage.setItem(storageKey,JSON.stringify([...unlocked]));}catch{}}
+  function append(parent,tag,value,cls){
+    const node=document.createElement(tag);
+    if(value!==undefined)node.textContent=value;
+    if(cls)node.className=cls;
+    parent.append(node);
+    return node;
+  }
+  function safeLink(url){
+    // Allow site-relative HTML pages and ordinary HTTPS external links.
+    return typeof url==='string'&&(/^[a-z0-9_./-]+\.html(?:#[a-z0-9_-]+)?$/i.test(url)&&!url.startsWith('//')||/^https:\/\//i.test(url));
+  }
+  function populateLink(a,link){
+    a.hidden=!link||!safeLink(link.href);
+    if(a.hidden){a.removeAttribute('href');return;}
+    a.href=link.href;a.textContent=link.label;
+    if(/^https:\/\//i.test(link.href)){a.target='_blank';a.rel='noopener noreferrer';}
+    else{a.removeAttribute('target');a.removeAttribute('rel');}
+  }
+  function stateOf(f){return !f.released?'pending':unlocked.has(f.id)?'unlocked':'locked';}
+  function renderList(){
+    const list=get('wa-file-list');list.replaceChildren();
+    for(const file of files){
+      const state=stateOf(file);
+      const b=append(list,'button',undefined,'wa-file '+state);b.type='button';
+      b.dataset.file=file.id;
+      b.setAttribute('aria-controls','wa-panel');b.setAttribute('aria-expanded',String(selected===file.id));
+      append(b,'span',file.id,'wa-number');
+      const body=append(b,'span');
+      append(body,'strong',file.title);append(body,'small',file.type);
+      append(b,'span',state==='unlocked'?'✓ DECRYPTED':state==='pending'?'SIGNAL PENDING':'[ LOCKED ]','wa-state');
+      b.addEventListener('click',()=>open(file.id));
+    }
+    get('wa-count').textContent='FILES DECRYPTED: '+unlocked.size+' / '+available.length+' RECOVERED';
+    get('wa-meter-fill').style.width=(available.length?100*unlocked.size/available.length:0)+'%';
+  }
+  function paper(file){
+    const target=get('wa-paper'),doc=file.doc;
+    target.replaceChildren();if(!doc)return;
+    const head=append(target,'div',undefined,'wa-paper-header');
+    append(head,'span','WBN // FILE '+file.id,'wa-reference');
+    append(head,'span','DECLASSIFIED','wa-stamp');
+    append(target,'h3',doc.title);
+    const dl=append(target,'dl',undefined,'wa-fields');
+    (doc.fields||[]).forEach(([label,value])=>{append(dl,'dt',label);append(dl,'dd',value);});
+    for(const block of doc.sections||[]){
+      append(target,'h4',block.heading);append(target,'p',block.text);
+      if(block.lines){const ul=append(target,'ul',undefined,'wa-checklist');for(const line of block.lines)append(ul,'li',line);}
+    }
+    if(doc.menu){
+      const menu=append(target,'div',undefined,'wa-menu');
+      append(menu,'div',doc.menu.title,'wa-menu-title');
+      append(menu,'div',doc.menu.subtitle,'wa-reference');
+      for(const [title,description] of doc.menu.items){
+        const item=append(menu,'div',undefined,'wa-menu-item');
+        append(item,'strong',title);append(item,'p',description);
+      }
+      append(menu,'p',doc.menu.note);
+    }
+    if(doc.link&&safeLink(doc.link.href)){
+      const link=append(target,'a');populateLink(link,doc.link);link.style.color='#394d2c';
+    }
+    append(target,'div',doc.footer||'WBN // END OF FILE','wa-paper-footer');
+  }
+  function open(id,focus=true){
+    const file=files.find(f=>f.id===id);if(!file)return;
+    selected=id;renderList();
+    get('wa-panel').hidden=false;get('wa-title').textContent='FILE '+file.id+' — '+file.title;
+    get('wa-summary').textContent=file.summary;
+    get('wa-code').value='';get('wa-message').textContent='';
+    get('wa-paper').replaceChildren();
+    const state=stateOf(file);
+    get('wa-locked').hidden=state!=='locked';get('wa-pending').hidden=state!=='pending';
+    get('wa-paper').hidden=state!=='unlocked';
+    if(state==='locked'){
+      get('wa-clue').textContent=file.clue||'Code location will be announced in a future broadcast.';
+      populateLink(get('wa-clue-link'),file.link);
+      const jump=get('wa-clue-jump');jump.hidden=!file.jump;
+      if(file.jump)jump.textContent='OPEN FILE '+file.jump+' →';
+    }else if(state==='unlocked'){paper(file);}
+    if(focus)get('wa-title').focus();
+  }
+  get('wa-clue-jump').addEventListener('click',()=>{
+    const file=files.find(f=>f.id===selected);if(file?.jump)open(file.jump);
+  });
+  get('wa-form').addEventListener('submit',e=>{
+    e.preventDefault();
+    const file=files.find(f=>f.id===selected);
+    if(!file||!file.released||unlocked.has(file.id))return;
+    const entered=normalize(get('wa-code').value);
+    if(!entered||entered!==normalize(file.code)){
+      get('wa-message').textContent='✕ ACCESS DENIED — check the recovered clue and try again.';
+      get('wa-code').focus();get('wa-code').select();return;
+    }
+    unlocked.add(file.id);persist();open(file.id);
+    get('wa-count').textContent='ACCESS GRANTED • FILE '+file.id+' DECRYPTED • '+unlocked.size+' / '+available.length+' RECOVERED';
+  });
+  get('wa-reset').addEventListener('click',()=>{
+    if(!unlocked.size)return;
+    if(!confirm('Reset the files you have unlocked on this browser?'))return;
+    unlocked.clear();persist();
+    if(selected)open(selected);else renderList();
+  });
+  renderList();
+})();
+</script>
+```

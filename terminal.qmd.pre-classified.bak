@@ -1,0 +1,101 @@
+---
+title: "The Wasteland Terminal"
+page-layout: full
+toc: false
+css: terminal.css
+---
+
+```{=html}
+<section class="wbn-terminal" aria-label="Wasteland Terminal">
+  <header class="wt-header">
+    <span>WBN // 1400 AM</span>
+    <span class="wt-online">● TERMINAL ONLINE</span>
+  </header>
+  <div class="wt-screen">
+    <div class="wt-boot" aria-hidden="true">
+      <div>&gt; NETWORK CONNECTION ESTABLISHED</div>
+      <div>&gt; CIVILIAN ACCESS AUTHORIZED</div>
+      <div>&gt; WELCOME, WASTELANDER.<span class="wt-cursor"></span></div>
+    </div>
+    <nav class="wt-menu" aria-label="Terminal programs">
+      <button type="button" class="wt-program" data-program="assessment" aria-expanded="true" aria-controls="wt-assessment"><span>01</span><strong>S.P.E.C.I.A.L. Assessment</strong><span class="wt-indicator">▶</span></button>
+      <button type="button" class="wt-program" data-program="requests" aria-expanded="false" aria-controls="wt-requests"><span>02</span><strong>Transmission Requests</strong><span class="wt-indicator">›</span></button>
+      <button type="button" class="wt-program" data-program="registration" aria-expanded="false" aria-controls="wt-registration"><span>03</span><strong>Personnel ID Generator</strong><span class="wt-indicator">›</span></button>
+      <button type="button" class="wt-program" data-program="trivia" aria-expanded="false" aria-controls="wt-trivia"><span>04</span><strong>Wasteland Trivia</strong><span class="wt-indicator">›</span></button>
+      <button type="button" class="wt-program" data-program="classified" aria-expanded="false" aria-controls="wt-classified"><span>05</span><strong>Classified Files</strong><span class="wt-locked">LOCKED</span></button>
+    </nav>
+
+    <div class="wt-content" id="wt-assessment" data-panel="assessment">
+```
+
+{{< include _special_public.qmd >}}
+
+```{=html}
+    </div>
+
+    <section class="wt-content" id="wt-requests" data-panel="requests" hidden>
+      <h2>Incoming Civilian Transmissions</h2>
+      <p>Have a topic you want the Roundtable to investigate? Send the crew your ideas for a future broadcast.</p>
+      <ul class="wt-categories">
+        <li>Fallout lore or theories</li>
+        <li>Podcast topics and debates</li>
+        <li>Questions for the crew</li>
+        <li>Guest recommendations</li>
+      </ul>
+      <p>Include your proposed topic, any additional details, and your callsign if you'd like to be credited on air.</p>
+      <!-- Replace the email link with the published Google Form URL when ready. -->
+      <a class="wt-action" id="wt-request-link" href="https://forms.gle/s5pJQ9y96UxNiqrW9">SEND A SUGGESTION ↗</a>
+    </section>
+
+    <section class="wt-content" id="wt-registration" data-panel="registration" hidden>
+```
+
+{{< include _wastelander_id.qmd >}}
+
+```{=html}
+    </section>
+    <section class="wt-content" id="wt-trivia" data-panel="trivia" hidden>
+```
+
+{{< include _wasteland_trivia.qmd >}}
+
+```{=html}
+    </section>
+    <section class="wt-content wt-restricted" id="wt-classified" data-panel="classified" hidden>
+      <h2>Classified Files</h2>
+      <p class="wt-lock-symbol" aria-hidden="true">[ × ]</p>
+      <p>ACCESS RESTRICTED</p>
+      <p class="wt-note">No files have been released for civilian access.</p>
+    </section>
+  </div>
+  <footer class="wt-footer">
+    <span id="wt-status" role="status">SYSTEM OPERATIONAL // ASSESSMENT LOADED</span>
+    <a href="index.html">RETURN TO 540 AM</a>
+  </footer>
+  <noscript><p>Enable JavaScript to switch between terminal programs.</p></noscript>
+</section>
+<script>
+(() => {
+  const terminal = document.querySelector('.wbn-terminal');
+  if (!terminal) return;
+  const buttons = [...terminal.querySelectorAll('[data-program]')];
+  const panels = [...terminal.querySelectorAll('[data-panel]')];
+  const status = terminal.querySelector('#wt-status');
+  const select = (program) => {
+    if (!panels.some(panel => panel.dataset.panel === program)) return;
+    buttons.forEach(button => {
+      const active = button.dataset.program === program;
+      button.setAttribute('aria-expanded', String(active));
+      const caret = button.querySelector('.wt-indicator');
+      if (caret) caret.textContent = active ? '▶' : '›';
+    });
+    panels.forEach(panel => { panel.hidden = panel.dataset.panel !== program; });
+    const active = buttons.find(button => button.dataset.program === program);
+    status.textContent = 'SYSTEM OPERATIONAL // ' +
+      active.querySelector('strong').textContent.toUpperCase();
+  };
+  buttons.forEach(button => button.addEventListener('click', () => select(button.dataset.program)));
+  select('assessment');
+})();
+</script>
+```

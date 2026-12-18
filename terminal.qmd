@@ -22,7 +22,7 @@ css: terminal.css
       <button type="button" class="wt-program" data-program="requests" aria-expanded="false" aria-controls="wt-requests"><span>02</span><strong>Transmission Requests</strong><span class="wt-indicator">›</span></button>
       <button type="button" class="wt-program" data-program="registration" aria-expanded="false" aria-controls="wt-registration"><span>03</span><strong>Personnel ID Generator</strong><span class="wt-indicator">›</span></button>
       <button type="button" class="wt-program" data-program="trivia" aria-expanded="false" aria-controls="wt-trivia"><span>04</span><strong>Wasteland Trivia</strong><span class="wt-indicator">›</span></button>
-      <button type="button" class="wt-program" data-program="classified" aria-expanded="false" aria-controls="wt-classified"><span>05</span><strong>Classified Files</strong><span class="wt-locked">LOCKED</span></button>
+      <button type="button" class="wt-program" data-program="classified" aria-expanded="false" aria-controls="wt-classified"><span>05</span><strong>Classified Files</strong><span class="wt-indicator">›</span></button>
     </nav>
 
     <div class="wt-content" id="wt-assessment" data-panel="assessment">
@@ -61,11 +61,12 @@ css: terminal.css
 
 ```{=html}
     </section>
-    <section class="wt-content wt-restricted" id="wt-classified" data-panel="classified" hidden>
-      <h2>Classified Files</h2>
-      <p class="wt-lock-symbol" aria-hidden="true">[ × ]</p>
-      <p>ACCESS RESTRICTED</p>
-      <p class="wt-note">No files have been released for civilian access.</p>
+    <section class="wt-content" id="wt-classified" data-panel="classified" hidden>
+```
+
+{{< include _classified_files.qmd >}}
+
+```{=html}
     </section>
   </div>
   <footer class="wt-footer">
