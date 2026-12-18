@@ -77,7 +77,7 @@
 <a href="episodes.html" data-frequency="700" data-name="Transmissions"><strong>700 AM</strong><span>Transmissions</span></a>
 <a href="crew.html" data-frequency="900" data-name="The Crew"><strong>900 AM</strong><span>The Crew</span></a>
 <a href="events.html" data-frequency="1100" data-name="Wasteland Events"><strong>1100 AM</strong><span>Wasteland Events</span></a>
-<a href="archive.html" data-frequency="1400" data-name="Holotape Archive"><strong>1400 AM</strong><span>Holotape Archive</span></a>
+<a href="terminal.html" data-frequency="1400" data-name="The Wasteland Terminal"><strong>1400 AM</strong><span>The Wasteland Terminal</span></a>
 <a href="community.html" data-frequency="1600" data-name="Community"><strong>1600 AM</strong><span>Community</span></a>
 </nav><div class="rk-caption">RADIATION KING • WASTELAND BROADCAST RECEIVER</div></section>
 <script>

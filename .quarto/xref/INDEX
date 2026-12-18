@@ -31,5 +31,11 @@
   },
   "events/mojave-mayhem-2026/index.qmd": {
     "index.html": "452e438d"
+  },
+  "terminal.qmd": {
+    "terminal.html": "27a01b4a"
+  },
+  "special_public.qmd": {
+    "special_public.html": "0c8f1638"
   }
 }

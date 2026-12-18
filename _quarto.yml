@@ -47,6 +47,7 @@ website:
 format:
   html:
     theme: darkly
+    link-external-newwindow: true
     css: 
     - styles.css
     - radio-tuner.css

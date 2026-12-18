@@ -1,0 +1,83 @@
+```{=html}
+<style>
+#special-terminal{max-width:760px;margin:2rem auto;padding:clamp(16px,4vw,36px);background:linear-gradient(145deg,#421c13,#191411 65%);border:2px solid #a45b36;box-shadow:inset 0 0 0 5px #191411,inset 0 0 0 6px #815336;color:#f2dcc0;font-family:'Roboto Slab',serif;box-sizing:border-box}
+#special-terminal *{box-sizing:border-box}
+#special-terminal .st-label{font-family:'Share Tech Mono',monospace;color:#d4a16a;letter-spacing:.12em;font-size:.85rem}
+#special-terminal h2{font-family:Oswald,sans-serif;color:#f2dcc0;font-size:clamp(1.6rem,5vw,2.8rem);margin:.5rem 0;border:0}
+#special-terminal .st-counter{text-align:center;background:#100c09;border:1px solid #a47b4e;padding:18px;margin:24px 0}
+#st-remaining{display:block;font: bold 3.5rem 'Share Tech Mono',monospace;color:#d4a16a;line-height:1.2;text-shadow:0 0 14px #a45b36}
+#special-terminal .st-row{display:grid;grid-template-columns:28px minmax(0,1fr) 40px 28px 40px;gap:10px;align-items:center;margin:18px 0}
+#special-terminal .st-letter{font:bold 1.7rem Oswald,sans-serif;color:#d4a16a}
+#special-terminal .st-bars{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-top:6px}
+#special-terminal .st-bars span{height:13px;background:#302016;border:1px solid #815336}
+#special-terminal .st-bars span.on{background:#d4a16a;box-shadow:0 0 6px #d4a16a55}
+#special-terminal button{font:600 1rem Oswald,sans-serif;color:#f2dcc0;background:#302016;border:1px solid #d4a16a;min-height:40px;padding:6px;cursor:pointer}
+#special-terminal button:hover:not(:disabled){background:#a45b36}
+#special-terminal button:disabled{opacity:.35;cursor:not-allowed}
+#special-terminal button:focus-visible{outline:2px solid #f2dcc0;outline-offset:3px}
+#special-terminal .st-value{text-align:center;font:1.3rem 'Share Tech Mono',monospace}
+#special-terminal .st-actions{display:flex;gap:12px;margin:20px 0}
+#special-terminal .st-actions button{flex:1;padding:12px}
+#special-terminal #st-copy:not(:disabled){background:#d4a16a;color:#191411}
+#st-status{text-align:center;border-top:1px solid #815336;padding-top:18px;margin-top:24px}
+#st-output{width:100%;min-height:140px;background:#100c09;color:#f2dcc0;border:1px solid #a47b4e;padding:12px;font-family:monospace}
+@media(max-width:480px){#special-terminal .st-row{grid-template-columns:20px minmax(0,1fr) 32px 22px 32px;gap:5px}#special-terminal .st-bars{gap:2px}#special-terminal .st-label{letter-spacing:.05em}}
+</style>
+<section id="special-terminal" aria-label="Personnel aptitude terminal">
+<div class="st-label">● WASTELAND BROADCASTING NETWORK</div>
+<h2>S.P.E.C.I.A.L. ASSESSMENT</h2>
+<div class="st-label">PERSONNEL APTITUDE TERMINAL • V2.0</div>
+<p>Allocate exactly 40 points across your seven attributes. Each attribute must be between 1 and 10.</p>
+<div class="st-counter"><div class="st-label">AVAILABLE ATTRIBUTE POINTS</div><output id="st-remaining" aria-live="polite">05</output><span id="st-total">35 / 40 allocated</span></div>
+<div id="st-attributes"></div>
+<div id="st-status" class="st-label" role="status">AWAITING POINT ALLOCATION</div>
+<div class="st-actions"><button type="button" id="st-reset">RESET</button><button type="button" id="st-copy" disabled>COPY PERSONNEL STATS</button></div>
+<textarea id="st-output" readonly hidden aria-label="Completed personnel stats"></textarea>
+<p id="st-feedback" role="status"></p>
+<div class="st-label" style="text-align:center">CIVILIAN ACCESS AUTHORIZED</div>
+<noscript>JavaScript is required to use this assessment.</noscript>
+</section>
+<script>
+(() => {
+ const root = document.getElementById('special-terminal');
+ const names = ['Strength','Perception','Endurance','Charisma','Intelligence','Agility','Luck'];
+ const budget = 40;
+ let stats = names.map(() => 5);
+ const get = id => root.querySelector('#'+id);
+ const total = () => stats.reduce((a,b)=>a+b,0);
+ const rows = names.map((name,i) => {
+   const row = document.createElement('div');
+   row.className = 'st-row';
+   row.innerHTML = `<span class="st-letter">${name[0]}</span><div>${name}<div class="st-bars" aria-hidden="true">${'<span></span>'.repeat(10)}</div></div><button type="button" aria-label="Decrease ${name}">−</button><output class="st-value" aria-label="${name} points"></output><button type="button" aria-label="Increase ${name}">+</button>`;
+   const [minus,plus] = row.querySelectorAll('button');
+   minus.addEventListener('click',()=>{if(stats[i]>1){stats[i]--;render();}});
+   plus.addEventListener('click',()=>{if(stats[i]<10 && total()<budget){stats[i]++;render();}});
+   get('st-attributes').append(row);
+   return {minus,plus,value:row.querySelector('output'),bars:[...row.querySelectorAll('.st-bars span')]};
+ });
+ function render(){
+   const remaining = budget-total();
+   get('st-remaining').textContent=String(remaining).padStart(2,'0');
+   get('st-total').textContent=`${total()} / ${budget} allocated`;
+   rows.forEach((r,i)=>{r.value.textContent=stats[i];r.minus.disabled=stats[i]<=1;r.plus.disabled=stats[i]>=10||remaining===0;r.bars.forEach((b,j)=>b.classList.toggle('on',j<stats[i]));});
+   get('st-copy').disabled=remaining!==0;
+   get('st-status').textContent=remaining===0?'● ASSESSMENT COMPLETE':'● AWAITING POINT ALLOCATION';
+   get('st-output').hidden=true;
+   get('st-output').value='';
+   get('st-feedback').textContent='';
+ }
+ get('st-reset').addEventListener('click',()=>{stats=names.map(()=>5);render();});
+ get('st-copy').addEventListener('click',async()=>{
+   if(total()!==budget)return;
+   const result = 'S.P.E.C.I.A.L. PERSONNEL STATS\n\n'
+    + names.map((n,i)=>`${n}: ${stats[i]}/10`).join('\n')
+    + '\nTotal: 40/40';
+   const output=get('st-output');
+   output.value=result;output.hidden=false;
+   try{await navigator.clipboard.writeText(result);get('st-feedback').textContent='ASSESSMENT COMPLETE — Stats copied. Share your results with fellow Wastelanders!';}
+   catch(e){output.focus();output.select();get('st-feedback').textContent='Select and copy the stats above to share your results.';}
+ });
+ render();
+})();
+</script>
+```
