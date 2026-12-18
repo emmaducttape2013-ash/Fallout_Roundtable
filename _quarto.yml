@@ -6,6 +6,7 @@ project:
     - python3 update_events.py
 website:
   title: "The Fallout Roundtable"
+  favicon: "images/logo.png"
   navbar:
     background: "#191411"
     foreground: "#F2DCC0"

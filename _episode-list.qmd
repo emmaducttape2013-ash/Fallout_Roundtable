@@ -1,9 +1,14 @@
 ```{=html}
 <article class="rt-episode rt-latest">
-<div class="rt-episode-head"><img src="images/logo.webp" alt="" loading="lazy"><div><div class="rt-signal">● LATEST TRANSMISSION</div><h3>Mojave Mayhem Deep Dive Stories &amp; Future Plans with Old Man Liver, Chipmunk, &amp; Mama Tess</h3><div class="rt-meta">Dec 11, 2026 • 1:32:06 • Explicit</div></div></div>
+<div class="rt-episode-head"><img src="images/logo.webp" alt="" loading="lazy"><div><div class="rt-signal">● LATEST TRANSMISSION</div><h3>Fallout Season 3 Sneak Peek, A Mojave Mayhem &amp; The Liberty Bell Feat Dillon &amp;Amber of the Minutemen</h3><div class="rt-meta">Dec 18, 2026 • 1:34:46 • Explicit</div></div></div>
+<p class="rt-description">A lot happened in this episode Fallout season 3 sneak peek, more Mojave Mayhem recap and a giant minuteman laser rifle oh my but enjoy!!!!!!<br>‪@TheDungeonDwellersAdventures‬</p>
+<audio controls preload="none" src="https://traffic.megaphone.fm/ROBR4882359688.mp3" aria-label="Fallout Season 3 Sneak Peek, A Mojave Mayhem &amp; The Liberty Bell Feat Dillon &amp;Amber of the Minutemen"></audio>
+</article><h2>Previous transmissions</h2><label for="rt-search">Search the archives</label><input id="rt-search" type="search" placeholder="Search titles, descriptions or dates…"><p id="rt-count" aria-live="polite">196 archived transmissions</p><div id="rt-archive"><article class="rt-episode">
+<div class="rt-episode-head"><img src="images/logo.webp" alt="" loading="lazy"><div><div class="rt-signal">ARCHIVED TRANSMISSION</div><h3>Mojave Mayhem Deep Dive Stories &amp; Future Plans with Old Man Liver, Chipmunk, &amp; Mama Tess</h3><div class="rt-meta">Dec 11, 2026 • 1:32:06 • Explicit</div></div></div>
 <p class="rt-description">In this episode, The roundtable team hosts the annual post Mojave Mayhem discussion with a few friends, Old man liver, Chipmunk and Mama Tess. This episode gets insane, Enjoy!!!!!!</p>
 <audio controls preload="none" src="https://traffic.megaphone.fm/ROBR8644399514.mp3" aria-label="Mojave Mayhem Deep Dive Stories &amp; Future Plans with Old Man Liver, Chipmunk, &amp; Mama Tess"></audio>
-</article><h2>Previous transmissions</h2><label for="rt-search">Search the archives</label><input id="rt-search" type="search" placeholder="Search titles, descriptions or dates…"><p id="rt-count" aria-live="polite">195 archived transmissions</p><div id="rt-archive"><article class="rt-episode">
+</article>
+<article class="rt-episode">
 <div class="rt-episode-head"><img src="images/logo.webp" alt="" loading="lazy"><div><div class="rt-signal">ARCHIVED TRANSMISSION</div><h3>Jaxxis &amp;Maverick&#x27;s Post-Mojave Mayhem Hangout</h3><div class="rt-meta">Nov 26, 2026 • 45:50 • Explicit</div></div></div>
 <p class="rt-description">Maverick and Jaxxis talk about their experiences about this years Mojave Mayhem. Enjoy and Happy Thanksgiving!!!!!</p>
 <audio controls preload="none" src="https://traffic.megaphone.fm/ROBR1708364885.mp3" aria-label="Jaxxis &amp;Maverick&#x27;s Post-Mojave Mayhem Hangout"></audio>
