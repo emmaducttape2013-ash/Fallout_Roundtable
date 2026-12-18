@@ -1,0 +1,223 @@
+```{=html}
+<style>
+#wid-registration{max-width:790px;margin:auto;color:#f2dcc0}
+#wid-registration *{box-sizing:border-box}
+#wid-registration .wid-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+#wid-registration label{display:block;color:#d4a16a;font-size:.86rem;letter-spacing:.04em;margin-bottom:5px}
+#wid-registration input{display:block;width:100%;min-width:0;background:#100d09;color:#f2dcc0;border:1px solid #a47b4e;padding:11px;font:inherit;border-radius:3px}
+#wid-registration input[type=file]{font-size:.82rem}
+#wid-registration .wid-wide{grid-column:1/-1}
+#wid-registration .wid-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+#wid-registration button,#st-id-link{font:inherit;cursor:pointer;padding:11px 15px;border:1px solid #d4a16a;background:#392719;color:#f2dcc0}
+#wid-registration button:hover:not(:disabled),#st-id-link:hover:not(:disabled){background:#d4a16a;color:#191411}
+#wid-registration button:disabled,#st-id-link:disabled{opacity:.45;cursor:not-allowed}
+#wid-registration #wid-download:not(:disabled){background:#d4a16a;color:#191411;font-weight:bold}
+#wid-registration canvas{display:block;width:100%;height:auto;border:1px solid #815336}
+#wid-registration #wid-status{color:#d4a16a;margin:12px 0;min-height:1.2em}
+#wid-registration .wid-note{font-size:.85rem;color:#c4a581}
+#st-id-link{display:block;width:100%;margin:12px 0}
+@media(max-width:570px){#wid-registration .wid-fields{grid-template-columns:1fr}#wid-registration .wid-actions>button{flex:1 1 100%}}
+</style>
+<div id="wid-registration">
+  <h2>Wastelander Identification</h2>
+  <p>Register your callsign, complete your S.P.E.C.I.A.L. assessment, and download your own Wasteland Broadcasting Network identification card.</p>
+  <div class="wid-fields">
+    <div>
+      <label for="wid-name">CALLSIGN (required)</label>
+      <input id="wid-name" type="text" maxlength="28" autocomplete="off" placeholder="e.g. The Courier">
+    </div>
+    <div>
+      <label for="wid-origin">HOME REGION (optional)</label>
+      <input id="wid-origin" type="text" maxlength="32" autocomplete="off" placeholder="e.g. Mojave Wasteland">
+    </div>
+    <div class="wid-wide">
+      <label for="wid-motto">PERSONAL MOTTO (optional)</label>
+      <input id="wid-motto" type="text" maxlength="64" autocomplete="off" placeholder="e.g. Keep your radio tuned.">
+    </div>
+    <div class="wid-wide">
+      <label for="wid-photo">PORTRAIT (optional • JPEG, PNG or WebP)</label>
+      <input id="wid-photo" type="file" accept="image/jpeg,image/png,image/webp">
+      <button type="button" id="wid-clear-photo" hidden style="margin-top:8px">REMOVE PORTRAIT</button>
+    </div>
+  </div>
+  <p class="wid-note">Your details and portrait stay on this device. Only use a photo you have permission to share.</p>
+  <div class="wid-actions">
+    <button type="button" id="wid-assess">↶ S.P.E.C.I.A.L. ASSESSMENT</button>
+    <button type="button" id="wid-download" disabled>DOWNLOAD ID CARD (.PNG)</button>
+    <button type="button" id="wid-share" hidden disabled>SHARE CARD</button>
+  </div>
+  <p id="wid-status" role="status"></p>
+  <canvas id="wid-card" width="1200" height="780" role="img" aria-label="Live preview of your Wastelander identification card"></canvas>
+  <p class="wid-note">Preview updates automatically. Finish all 40 points and enter a callsign to unlock your card. On phones, the downloaded image can be saved or shared from the browser.</p>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('wid-registration');
+  if (!root) return;
+  const get = id => root.querySelector('#'+id);
+  const terminal = root.closest('.wbn-terminal') || document;
+  const assessment = terminal.querySelector('#special-terminal');
+  const canvas = get('wid-card'), c = canvas.getContext('2d');
+  if (!c || !assessment) {
+    get('wid-status').textContent = 'Identification system could not connect to the assessment.';
+    return;
+  }
+  const labels = ['Strength','Perception','Endurance','Charisma','Intelligence','Agility','Luck'];
+  let photo = null, photoToken=0, photoPending=false;
+  const ink='#272b20', olive='#303a2c', gold='#d5a34f', paper='#e8dfc8', green='#a8c77b', rust='#a45b36';
+  const mono='monospace', sans='Arial, sans-serif';
+  const state = () => {
+    try {
+      const stats = JSON.parse(assessment.dataset.specialStats || '[]');
+      if (stats.length===7 && stats.every(v=>Number.isInteger(v)&&v>=1&&v<=10) && stats.reduce((a,b)=>a+b,0)<=40) return stats;
+    } catch {}
+    return [];
+  };
+  const total = a=>a.reduce((x,y)=>x+y,0);
+  const clean = (id)=>get(id).value.trim();
+  const complete = () => state().length===7 && total(state())===40 && !!clean('wid-name') && !photoPending;
+  function text(str,x,y,size,col=ink,weight=400,face=mono,align='left',maxWidth=Infinity){
+    c.textAlign=align;
+    c.fillStyle=col;
+    let n=size;
+    do {c.font=weight+' '+n+'px '+face;if(c.measureText(str).width<=maxWidth||n<=12)break;n--;}while(n>0);
+    if(maxWidth===Infinity)c.fillText(str,x,y);else c.fillText(str,x,y,maxWidth);
+    c.textAlign='left';
+  }
+  function rect(x,y,w,h,fill,stroke=null,lw=1){
+    c.fillStyle=fill;c.fillRect(x,y,w,h);
+    if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.strokeRect(x,y,w,h);}
+  }
+  function line(x1,y1,x2,y2,stroke,lw=1){
+    c.strokeStyle=stroke;c.lineWidth=lw;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();
+  }
+  function emblem(x,y){
+    c.save();c.translate(x,y);
+    c.strokeStyle=gold;c.lineWidth=4;c.beginPath();c.arc(0,0,69,0,2*Math.PI);c.stroke();
+    c.fillStyle=gold;c.beginPath();c.arc(0,-12,6,0,2*Math.PI);c.fill();
+    for(const radius of [22,36,50]){
+      c.beginPath();c.arc(0,-12,radius,Math.PI*1.2,Math.PI*1.8);c.stroke();
+      c.beginPath();c.arc(0,-12,radius,Math.PI*.2,Math.PI*.8);c.stroke();
+    }
+    line(0,-4,0,49,gold,4);line(-24,49,24,49,gold,4);
+    c.restore();
+  }
+  function texture(){
+    let seed=812;
+    const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;};
+    c.save();c.globalAlpha=.12;
+    for(let i=0;i<8000;i++){
+      c.fillStyle=i%2?'#746546':'#fff6db';
+      c.fillRect(rand()*1200,rand()*780,rand()*3+.4,rand()*2+.4);
+    }
+    c.restore();
+  }
+  function draw(){
+    const s=state(), sum=total(s), valid=s.length===7&&sum===40&&!!clean('wid-name');
+    const grad=c.createLinearGradient(0,0,1200,780);grad.addColorStop(0,'#f3e6c7');grad.addColorStop(.52,'#e3d3ae');grad.addColorStop(1,'#c8b38c');
+    rect(0,0,1200,780,grad);texture();
+    rect(20,20,1160,740,'#363c2b');
+    rect(29,29,1142,722,paper);
+    c.strokeStyle='#a98c59';c.lineWidth=2;c.strokeRect(39,39,1122,702);
+    rect(39,39,1122,113,olive);
+    rect(39,147,1122,5,gold);
+    text('WASTELAND BROADCASTING NETWORK',67,78,23,green,700,mono);
+    text('WASTELANDER IDENTIFICATION',65,127,40,paper,800,sans,'left',810);
+    text('1400 AM',1129,80,22,gold,700,mono,'right');
+    text('THE FALLOUT ROUNDTABLE',1129,111,14,paper,400,mono,'right',245);
+    // Left-hand identity field / portrait
+    rect(62,177,379,267,olive,'#776943',2);
+    rect(70,185,363,251,'#293329');
+    if(photo){
+      c.save();c.beginPath();c.rect(70,185,363,251);c.clip();
+      const scale=Math.max(363/photo.naturalWidth,251/photo.naturalHeight);
+      const w=photo.naturalWidth*scale,h=photo.naturalHeight*scale;
+      c.drawImage(photo,70+(363-w)/2,185+(251-h)/2,w,h);c.restore();
+      rect(70,403,363,33,'rgba(25,28,20,.84)');
+      text('PERSONNEL PORTRAIT',251,425,15,paper,700,mono,'center');
+    }else{
+      emblem(251,297);
+      text('CIVILIAN BROADCAST NETWORK',251,406,14,green,700,mono,'center');
+    }
+    text('CALLSIGN',63,477,15,'#746242',700);
+    text(clean('wid-name')||'UNREGISTERED',62,516,37,ink,800,sans,'left',379);
+    line(62,531,441,531,'#9a8761');
+    text('HOME REGION',63,558,15,'#746242',700);
+    text(clean('wid-origin')||'THE WASTELAND',62,587,24,ink,700,sans,'left',379);
+    line(62,605,441,605,'#9a8761');
+    text('PERSONAL MOTTO',63,631,15,'#746242',700);
+    const motto=clean('wid-motto')||'Keep your radio tuned.';
+    text(motto,62,661,21,ink,400,sans,'left',379);
+    // Right-hand assessment
+    rect(463,177,675,502,olive,'#776943',2);
+    text('S.P.E.C.I.A.L. PROFILE',490,220,28,paper,800,sans);
+    text(sum+' / 40',1110,220,22,gold,700,mono,'right');
+    line(489,237,1110,237,'#67755a');
+    for(let i=0;i<7;i++){
+      const y=254+i*55,v=s[i]||0;
+      text(labels[i][0],490,y+34,32,gold,800,sans);
+      text(labels[i].toUpperCase(),533,y+31,20,paper,700,mono,'left',176);
+      for(let j=0;j<10;j++)rect(727+j*30,y+9,25,27,j<v?green:'#1b251c',j<v?'#b5cd8b':'#5c6c51',1);
+      text(String(v||'—'),1110,y+31,23,gold,700,mono,'right');
+      if(i<6)line(489,y+48,1110,y+48,'#4d5946');
+    }
+    rect(39,699,1122,42,olive);
+    text(valid?'●  CIVILIAN ACCESS AUTHORIZED':'○  REGISTRATION INCOMPLETE',62,725,17,valid?green:gold,700,mono);
+    text('FAN-MADE ID • THE FALLOUT ROUNDTABLE',1138,725,15,paper,400,mono,'right');
+    canvas.setAttribute('aria-label', 'Identification card for '+(clean('wid-name')||'unregistered wastelander')+'. '+labels.map((n,i)=>n+': '+(s[i]||'not set')).join(', ')+'. '+sum+' of 40 points.');
+  }
+  function render(){
+    draw();
+    const ready=complete(), s=state();
+    get('wid-download').disabled=!ready;get('wid-share').disabled=!ready;
+    get('wid-status').textContent=photoPending?'PROCESSING PORTRAIT…':!s.length?'ASSESSMENT CONNECTION UNAVAILABLE':total(s)!==40?'ASSESSMENT INCOMPLETE — '+(40-total(s))+' points remaining':!clean('wid-name')?'ASSESSMENT COMPLETE — enter your callsign':'● REGISTRATION COMPLETE — card ready to download.';
+  }
+  function filename(){
+    return (clean('wid-name').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'wastelander')+'-roundtable-id.png';
+  }
+  const blob=()=>new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('image export failed')),'image/png'));
+  get('wid-download').addEventListener('click',async()=>{
+    if(!complete())return;
+    try{
+      const url=URL.createObjectURL(await blob());
+      const a=document.createElement('a');a.href=url;a.download=filename();document.body.append(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),60000);
+    }catch{get('wid-status').textContent='Could not export image. Please try again.';}
+  });
+  // Native sharing is optional; normal PNG download works without it.
+  if(navigator.canShare&&navigator.share&&typeof File==='function'){
+    try{get('wid-share').hidden=!navigator.canShare({files:[new File(['x'],'id.png',{type:'image/png'})]});}catch{}
+  }
+  get('wid-share').addEventListener('click',async()=>{
+    if(!complete())return;
+    try{
+      const file=new File([await blob()],filename(),{type:'image/png'});
+      if(navigator.canShare({files:[file]}))await navigator.share({files:[file],title:'My Wastelander ID'});
+      else get('wid-status').textContent='File sharing unavailable — use Download instead.';
+    }catch(e){if(e.name!=='AbortError')get('wid-status').textContent='Sharing unavailable — use Download instead.';}
+  });
+  ['wid-name','wid-origin','wid-motto'].forEach(id=>get(id).addEventListener('input',render));
+  get('wid-photo').addEventListener('change',()=>{
+    const f=get('wid-photo').files[0];
+    if(!f)return;
+    if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>15*1024*1024){
+      get('wid-photo').value='';get('wid-status').textContent='Choose a JPEG, PNG or WebP under 15 MB.';return;
+    }
+    const token=++photoToken,url=URL.createObjectURL(f),img=new Image();
+    photoPending=true;render();
+    img.onload=()=>{URL.revokeObjectURL(url);if(token!==photoToken)return;photo=img;photoPending=false;get('wid-clear-photo').hidden=false;render();};
+    img.onerror=()=>{URL.revokeObjectURL(url);if(token!==photoToken)return;photoPending=false;get('wid-photo').value='';render();get('wid-status').textContent='Unable to open this portrait. Try another image.';};
+    img.src=url;
+  });
+  get('wid-clear-photo').addEventListener('click',()=>{++photoToken;photo=null;photoPending=false;get('wid-photo').value='';get('wid-clear-photo').hidden=true;render();});
+  get('wid-assess').addEventListener('click',()=>terminal.querySelector('[data-program="assessment"]')?.click());
+  const go=document.createElement('button');
+  go.type='button';go.id='st-id-link';go.textContent='CREATE WASTELANDER ID →';
+  assessment.querySelector('.st-actions').after(go);
+  go.addEventListener('click',()=>{terminal.querySelector('[data-program="registration"]')?.click();get('wid-name').focus();});
+  function sync(){go.disabled=total(state())!==40;render();}
+  assessment.addEventListener('specialchange',sync);
+  sync();
+})();
+</script>
+```

@@ -56,6 +56,9 @@
    return {minus,plus,value:row.querySelector('output'),bars:[...row.querySelectorAll('.st-bars span')]};
  });
  function render(){
+   root.dataset.specialStats=JSON.stringify(stats);
+   root.dispatchEvent(new Event('specialchange'));
+
    const remaining = budget-total();
    get('st-remaining').textContent=String(remaining).padStart(2,'0');
    get('st-total').textContent=`${total()} / ${budget} allocated`;

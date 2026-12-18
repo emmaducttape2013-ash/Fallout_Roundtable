@@ -17,6 +17,8 @@ website:
         text: The Crew
       - href: events.qmd
         text: Wasteland Events
+      - href: terminal.qmd
+        text: Wasteland Terminal
       - href: community.qmd
         text: Community
   page-footer:
