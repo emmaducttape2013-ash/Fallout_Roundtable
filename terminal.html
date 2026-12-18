@@ -168,7 +168,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="wt-program" data-program="assessment" aria-expanded="true" aria-controls="wt-assessment"><span>01</span><strong>S.P.E.C.I.A.L. Assessment</strong><span class="wt-indicator">▶</span></button>
       <button type="button" class="wt-program" data-program="requests" aria-expanded="false" aria-controls="wt-requests"><span>02</span><strong>Transmission Requests</strong><span class="wt-indicator">›</span></button>
       <button type="button" class="wt-program" data-program="registration" aria-expanded="false" aria-controls="wt-registration"><span>03</span><strong>Personnel ID Generator</strong><span class="wt-indicator">›</span></button>
-      <button type="button" class="wt-program" data-program="trivia" aria-expanded="false" aria-controls="wt-trivia"><span>04</span><strong>Wasteland Trivia</strong><span class="wt-locked">LOCKED</span></button>
+      <button type="button" class="wt-program" data-program="trivia" aria-expanded="false" aria-controls="wt-trivia"><span>04</span><strong>Wasteland Trivia</strong><span class="wt-indicator">›</span></button>
       <button type="button" class="wt-program" data-program="classified" aria-expanded="false" aria-controls="wt-classified"><span>05</span><strong>Classified Files</strong><span class="wt-locked">LOCKED</span></button>
     </nav>
 
@@ -496,11 +496,680 @@ ul.task-list li input[type="checkbox"] {
 })();
 </script>
     </section>
-    <section class="wt-content wt-restricted" id="wt-trivia" data-panel="trivia" hidden="">
-      <h2 class="anchored">Wasteland Trivia</h2>
-      <p class="wt-lock-symbol" aria-hidden="true">[ × ]</p>
-      <p>ACCESS RESTRICTED</p>
-      <p class="wt-note">Knowledge assessment database under development.</p>
+    <section class="wt-content" id="wt-trivia" data-panel="trivia" hidden="">
+<style>
+#wt-trivia-game{--t-bg:#1b2118;--t-panel:#252e21;--t-green:#a8c77b;--t-gold:#d5a34f;--t-cream:#e8dfc8;max-width:800px;margin:auto;padding:clamp(12px,3vw,26px);border:1px solid #7d805f;background:linear-gradient(140deg,#343c2d,#191e17 68%);color:var(--t-cream);font-family:"Share Tech Mono",monospace;box-shadow:inset 0 0 0 4px #171b14,inset 0 0 0 5px #56604a}
+#wt-trivia-game *{box-sizing:border-box}
+#wt-trivia-game [hidden]{display:none!important}
+#wt-trivia-game .wtr-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--t-green);font-size:.8rem;letter-spacing:.07em;border-bottom:1px solid #606b51;padding-bottom:12px}
+#wt-trivia-game h2{font:600 clamp(1.5rem,4vw,2.35rem) Oswald,sans-serif;color:var(--t-cream);margin:16px 0 8px;border:0}
+#wt-trivia-game h3{font-size:clamp(1.1rem,2.8vw,1.4rem);line-height:1.4;color:var(--t-cream);margin:18px 0;border:0}
+#wt-trivia-game p{line-height:1.6}
+#wt-trivia-game .wtr-note{color:#b8bba7;font-size:.88rem}
+#wt-trivia-game button{font:inherit;color:var(--t-cream);background:#242d21;border:1px solid #71815e;padding:12px 14px;min-height:44px;cursor:pointer;overflow-wrap:anywhere}
+#wt-trivia-game button:hover:not(:disabled){background:#3c4a31;border-color:var(--t-green)}
+#wt-trivia-game button:focus-visible,#wt-trivia-game a:focus-visible{outline:2px solid var(--t-gold);outline-offset:3px}
+#wt-trivia-game button:disabled{cursor:default}
+#wt-trivia-game .wtr-primary{background:var(--t-green);color:#1a2317;border-color:var(--t-green);font-weight:bold}
+#wt-trivia-game .wtr-primary:hover:not(:disabled){background:#c0da9c;color:#1a2317}
+#wt-trivia-game .wtr-controls{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+#wt-trivia-game .wtr-controls button{flex:1 1 180px}
+#wt-trivia-game .wtr-stats{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;color:var(--t-gold);font-size:.86rem;margin:20px 0 10px}
+#wt-trivia-game .wtr-progress{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+#wt-trivia-game .wtr-progress span{height:10px;border:1px solid #617051;background:#1a2118}
+#wt-trivia-game .wtr-progress span.right{background:var(--t-green)}
+#wt-trivia-game .wtr-progress span.wrong{background:#bc8056}
+#wt-trivia-game .wtr-progress span.active{border:2px solid var(--t-gold)}
+#wt-trivia-game .wtr-category{display:inline-block;margin-top:18px;color:var(--t-green);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+#wt-trivia-game #wtr-options{display:grid;gap:9px}
+#wt-trivia-game .wtr-option{display:grid;grid-template-columns:2ch 1fr;gap:12px;align-items:center;text-align:left;width:100%}
+#wt-trivia-game .wtr-option .wtr-letter{color:var(--t-gold);font-weight:bold}
+#wt-trivia-game .wtr-option.correct{background:#3c5030;border:2px solid var(--t-green)}
+#wt-trivia-game .wtr-option.incorrect{background:#523121;border:2px solid #e0a17c}
+#wt-trivia-game #wtr-feedback{margin-top:15px;border-left:3px solid var(--t-gold);padding:12px 15px;background:#10170e}
+#wt-trivia-game #wtr-feedback p{margin:6px 0}
+#wt-trivia-game #wtr-verdict{font-weight:bold;color:var(--t-gold)}
+#wt-trivia-game a{color:var(--t-green)}
+#wt-trivia-game .wtr-rank-card{background:linear-gradient(145deg,#e8dfc8,#bfaf88);border:4px double #667153;color:#263022;text-align:center;padding:24px 15px;margin:18px 0}
+#wt-trivia-game .wtr-rank-card .wtr-issued{font-size:.75rem;letter-spacing:.09em}
+#wt-trivia-game #wtr-rank{font:800 clamp(1.6rem,5vw,2.65rem) Oswald,sans-serif;line-height:1.15;margin:12px 0}
+#wt-trivia-game #wtr-score{font-size:clamp(2.1rem,8vw,3.6rem);font-weight:bold;line-height:1.2;color:#374d2b}
+#wt-trivia-game #wtr-review{padding:0;list-style:none}
+#wt-trivia-game #wtr-review li{padding:12px 0;border-top:1px solid #526046}
+#wt-trivia-game #wtr-review p{margin:4px 0;font-size:.9rem}
+#wt-trivia-game #wtr-share-text{width:100%;min-height:90px;background:#121a10;color:var(--t-cream);border:1px solid #71815e;padding:10px;font:inherit;margin-top:10px}
+#wt-trivia-game #wtr-copy-status{margin:9px 0;color:var(--t-green);font-size:.9rem}
+#wt-trivia-game .wtr-ranks{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:.86rem;margin:20px 0}
+#wt-trivia-game .wtr-ranks span:nth-child(odd){color:var(--t-gold);text-align:right}
+@media(max-width:480px){#wt-trivia-game .wtr-controls{flex-direction:column}#wt-trivia-game .wtr-controls button{flex:auto}#wt-trivia-game .wtr-option{padding:10px 8px;gap:8px}}
+</style>
+<section id="wt-trivia-game" aria-label="Wasteland knowledge assessment">
+  <div class="wtr-top"><span>WBN // KNOWLEDGE ASSESSMENT</span><span>● DATABASE ONLINE</span></div>
+  <div id="wtr-intro">
+    <h2 class="anchored">Wasteland Trivia</h2>
+    <p>How well do you know the wasteland? Complete a ten-question knowledge assessment and earn your broadcast network rank.</p>
+    <p class="wtr-note">Questions span the Fallout games, their lore and expansions. No timer, no penalty for wrong answers, and no duplicate questions in a round. Minor game spoilers.</p>
+    <div class="wtr-ranks" aria-label="Ranks by score">
+      <span>0–2</span><strong>Vault Rookie</strong>
+      <span>3–4</span><strong>Wasteland Wanderer</strong>
+      <span>5–6</span><strong>Field Scout</strong>
+      <span>7–8</span><strong>Wasteland Veteran</strong>
+      <span>9</span><strong>Lorekeeper</strong>
+      <span>10</span><strong>Legend of the Wastes</strong>
+    </div>
+    <p id="wtr-best" class="wtr-note" hidden=""></p>
+    <div class="wtr-controls"><button type="button" class="wtr-primary" id="wtr-start">BEGIN ASSESSMENT →</button></div>
+  </div>
+  <div id="wtr-quiz" hidden="">
+    <div class="wtr-stats"><span id="wtr-counter">QUESTION 01 / 10</span><span id="wtr-running-score">CORRECT: 0</span></div>
+    <div id="wtr-progress" class="wtr-progress" aria-hidden="true"></div>
+    <div class="wtr-category" id="wtr-category"></div>
+    <h3 id="wtr-question" tabindex="-1" class="anchored"></h3>
+    <div id="wtr-options" role="group" aria-labelledby="wtr-question"></div>
+    <div id="wtr-feedback" hidden="" aria-live="polite">
+      <div id="wtr-verdict"></div>
+      <p id="wtr-explanation"></p>
+      <a id="wtr-source" target="_blank" rel="noopener noreferrer">Field reference ↗</a>
+    </div>
+    <div class="wtr-controls">
+      <button type="button" class="wtr-primary" id="wtr-next" hidden="">NEXT QUESTION →</button>
+      <button type="button" id="wtr-cancel">EXIT ASSESSMENT</button>
+    </div>
+  </div>
+  <div id="wtr-results" hidden="">
+    <h2 id="wtr-result-title" tabindex="-1" class="anchored">Assessment Complete</h2>
+    <div class="wtr-rank-card">
+      <div class="wtr-issued">WASTELAND BROADCASTING NETWORK</div>
+      <div id="wtr-rank"></div>
+      <div id="wtr-score"></div>
+      <div id="wtr-rank-message"></div>
+      <div class="wtr-issued" style="margin-top:14px">THE FALLOUT ROUNDTABLE • 1400 AM</div>
+    </div>
+    <p class="wtr-note" id="wtr-result-best"></p>
+    <div class="wtr-controls">
+      <button type="button" class="wtr-primary" id="wtr-replay">PLAY ANOTHER ROUND</button>
+      <button type="button" id="wtr-copy">COPY RESULTS</button>
+    </div>
+    <textarea readonly="" id="wtr-share-text" hidden="" aria-label="Copyable quiz results"></textarea>
+    <p id="wtr-copy-status" role="status"></p>
+    <details><summary>Review answers and field references</summary><ol id="wtr-review"></ol></details>
+  </div>
+  <noscript><p>Enable JavaScript to use the knowledge assessment.</p></noscript>
+</section>
+<script>
+(() => {
+  const root=document.getElementById('wt-trivia-game');
+  if(!root)return;
+  const get=id=>root.querySelector('#'+id);
+  // Add more questions here. Each answer must occur exactly once in its options.
+  const questionBank = 
+[
+  {
+    "level": "starter",
+    "category": "Fallout 3",
+    "question": "Which Vault does the Lone Wanderer call home at the beginning of Fallout 3?",
+    "options": [
+      "Vault 101",
+      "Vault 111",
+      "Vault 76",
+      "Vault 81"
+    ],
+    "answer": "Vault 101",
+    "explanation": "Vault 101 is the Lone Wanderer’s childhood home in the Capital Wasteland.",
+    "source": "https://fallout.bethesda.net/en-US/games/fallout-3"
+  },
+  {
+    "level": "starter",
+    "category": "Fallout 4",
+    "question": "What is the wasteland surrounding Boston called in Fallout 4?",
+    "options": [
+      "The Commonwealth",
+      "The Mojave",
+      "The Capital Wasteland",
+      "Appalachia"
+    ],
+    "answer": "The Commonwealth",
+    "explanation": "Fallout 4 takes place in and around the ruins of Boston.",
+    "source": "https://fallout.bethesda.net/en-US/news/fallout25-presents-the-fallout-timeline"
+  },
+  {
+    "level": "starter",
+    "category": "Fallout: New Vegas",
+    "question": "What is the player character’s title in Fallout: New Vegas?",
+    "options": [
+      "The Courier",
+      "The Sole Survivor",
+      "The Chosen One",
+      "The Lone Wanderer"
+    ],
+    "answer": "The Courier",
+    "explanation": "The protagonist is a delivery worker employed by Mojave Express.",
+    "source": "https://fallout.bethesda.net/zh-TW/news/where-to-wander-a-guide-to-fallout-games"
+  },
+  {
+    "level": "starter",
+    "category": "Fallout 76",
+    "question": "Which region is the primary setting of Fallout 76?",
+    "options": [
+      "Appalachia",
+      "The Mojave",
+      "The Commonwealth",
+      "New California"
+    ],
+    "answer": "Appalachia",
+    "explanation": "Fallout 76 begins in post-war West Virginia.",
+    "source": "https://fallout.bethesda.net/en/beyond-the-show-2"
+  },
+  {
+    "level": "starter",
+    "category": "Fallout 4",
+    "question": "Which animal is Dogmeat?",
+    "options": [
+      "Dog",
+      "Cat",
+      "Brahmin",
+      "Mole rat"
+    ],
+    "answer": "Dog",
+    "explanation": "Dogmeat is the canine companion encountered in Fallout 4.",
+    "source": "https://fallout.bethesda.net/en-US/games/fallout-4/your-journey-continues"
+  },
+  {
+    "level": "starter",
+    "category": "Fallout Shelter",
+    "question": "What role does the player perform in Fallout Shelter?",
+    "options": [
+      "Vault Overseer",
+      "Caravan merchant",
+      "Railroad agent",
+      "Radio announcer"
+    ],
+    "answer": "Vault Overseer",
+    "explanation": "Fallout Shelter puts you in charge of a Vault and its residents.",
+    "source": "https://fallout.bethesda.net/en-US/news/fallout25-presents-the-fallout-timeline"
+  },
+  {
+    "level": "starter",
+    "category": "Wasteland Culture",
+    "question": "Which soft drink inspired the Nuka-World theme park?",
+    "options": [
+      "Nuka-Cola",
+      "Sunset Sarsaparilla",
+      "Vim!",
+      "Sierra Mist"
+    ],
+    "answer": "Nuka-Cola",
+    "explanation": "Nuka-World celebrates the fictional soft drink Nuka-Cola.",
+    "source": "https://fallout.bethesda.net/en-US/news/fallout-76-season-11-nuka-world-reveal"
+  },
+  {
+    "level": "starter",
+    "category": "Fallout 4",
+    "question": "Which Vault housed the Sole Survivor at the beginning of Fallout 4?",
+    "options": [
+      "Vault 111",
+      "Vault 101",
+      "Vault 13",
+      "Vault 76"
+    ],
+    "answer": "Vault 111",
+    "explanation": "The player emerges from Vault 111 into the post-war Commonwealth.",
+    "source": "https://fallout.bethesda.net/en-AU/news/fallout-4-anniversary-edition-announced"
+  },
+  {
+    "level": "starter",
+    "category": "Fallout: New Vegas",
+    "question": "What does NCR stand for?",
+    "options": [
+      "New California Republic",
+      "Nevada Central Railway",
+      "New Commonwealth Rangers",
+      "National Civilian Registry"
+    ],
+    "answer": "New California Republic",
+    "explanation": "The New California Republic is one of the major powers in the Mojave.",
+    "source": "https://fallout.bethesda.net/zh-TW/news/where-to-wander-a-guide-to-fallout-games"
+  },
+  {
+    "level": "starter",
+    "category": "Fallout 76",
+    "question": "What is the day the inhabitants of Vault 76 emerge called?",
+    "options": [
+      "Reclamation Day",
+      "Founders Day",
+      "Liberation Day",
+      "Settlement Day"
+    ],
+    "answer": "Reclamation Day",
+    "explanation": "Reclamation Day marks the Vault residents’ return to the surface.",
+    "source": "https://fallout.bethesda.net/en/beyond-the-show-2"
+  },
+  {
+    "level": "field",
+    "category": "Classic Fallout",
+    "question": "What item does the original Fallout protagonist initially need to find?",
+    "options": [
+      "A water chip",
+      "An energy core",
+      "A platinum chip",
+      "A Pip-Boy battery"
+    ],
+    "answer": "A water chip",
+    "explanation": "The Vault’s water purification system needs a replacement chip.",
+    "source": "https://fallout.bethesda.net/en-US/news/fallout25-presents-the-fallout-timeline"
+  },
+  {
+    "level": "field",
+    "category": "Fallout 2",
+    "question": "Which village is the starting point for Fallout 2?",
+    "options": [
+      "Arroyo",
+      "Goodsprings",
+      "Megaton",
+      "Diamond City"
+    ],
+    "answer": "Arroyo",
+    "explanation": "Arroyo is suffering from drought when the Chosen One sets out.",
+    "source": "https://fallout.bethesda.net/en-US/news/fallout25-presents-the-fallout-timeline"
+  },
+  {
+    "level": "field",
+    "category": "Fallout 4",
+    "question": "Which faction helps synths escape and advocates for their freedom?",
+    "options": [
+      "The Railroad",
+      "The Institute",
+      "The Enclave",
+      "The Gunners"
+    ],
+    "answer": "The Railroad",
+    "explanation": "The Railroad is an underground organization that assists synths.",
+    "source": "https://fallout.bethesda.net/en/beyond-the-show-2"
+  },
+  {
+    "level": "field",
+    "category": "Fallout 4",
+    "question": "Which group is associated with advanced underground science and technology?",
+    "options": [
+      "The Institute",
+      "The Minutemen",
+      "The Responders",
+      "The Kings"
+    ],
+    "answer": "The Institute",
+    "explanation": "The Institute pursues scientific progress from beneath the Commonwealth.",
+    "source": "https://fallout.bethesda.net/en/beyond-the-show-2"
+  },
+  {
+    "level": "field",
+    "category": "Fallout 4",
+    "question": "Which group is known for helping Commonwealth settlements?",
+    "options": [
+      "The Minutemen",
+      "The Enclave",
+      "Caesar’s Legion",
+      "The Kings"
+    ],
+    "answer": "The Minutemen",
+    "explanation": "The Minutemen organize to defend and support settlements.",
+    "source": "https://fallout.bethesda.net/en/beyond-the-show-2"
+  },
+  {
+    "level": "field",
+    "category": "Fallout 76",
+    "question": "What real-world city became The Pitt?",
+    "options": [
+      "Pittsburgh",
+      "Philadelphia",
+      "Detroit",
+      "Cleveland"
+    ],
+    "answer": "Pittsburgh",
+    "explanation": "The Pitt is built among the remains of Pittsburgh, Pennsylvania.",
+    "source": "https://fallout.bethesda.net/en-US/news/fallout-76-expeditions-the-pitt-reveal-trailer"
+  },
+  {
+    "level": "field",
+    "category": "Fallout 76",
+    "question": "Which cryptid has a museum and statue associated with Point Pleasant?",
+    "options": [
+      "Mothman",
+      "Deathclaw",
+      "Snallygaster",
+      "Radscorpion"
+    ],
+    "answer": "Mothman",
+    "explanation": "Point Pleasant is famous for its Mothman folklore and in-game references.",
+    "source": "https://fallout.bethesda.net/en-US/news/fallout-76-cryptid-guide"
+  },
+  {
+    "level": "field",
+    "category": "Fallout 4 DLC",
+    "question": "Which add-on takes players to a remote island to investigate a missing person?",
+    "options": [
+      "Far Harbor",
+      "Automatron",
+      "Nuka-World",
+      "Contraptions Workshop"
+    ],
+    "answer": "Far Harbor",
+    "explanation": "Far Harbor sends the player on an investigation away from the Commonwealth mainland.",
+    "source": "https://fallout.bethesda.net/en-US/games/fallout-4/your-journey-continues"
+  },
+  {
+    "level": "field",
+    "category": "Fallout 4 DLC",
+    "question": "Which expansion allows players to build custom robot companions?",
+    "options": [
+      "Automatron",
+      "Far Harbor",
+      "Nuka-World",
+      "Wasteland Workshop"
+    ],
+    "answer": "Automatron",
+    "explanation": "Automatron centers on robots and allows extensive robot customization.",
+    "source": "https://fallout.bethesda.net/en-US/games/fallout-4/your-journey-continues"
+  },
+  {
+    "level": "field",
+    "category": "Fallout: New Vegas",
+    "question": "Which company employed the Courier?",
+    "options": [
+      "Mojave Express",
+      "Crimson Caravan",
+      "Nuka-Cola Corporation",
+      "Vault-Tec"
+    ],
+    "answer": "Mojave Express",
+    "explanation": "Mojave Express is the delivery service behind the Courier’s original assignment.",
+    "source": "https://fallout.bethesda.net/zh-TW/news/where-to-wander-a-guide-to-fallout-games"
+  },
+  {
+    "level": "field",
+    "category": "Fallout 3 DLC",
+    "question": "Which expansion takes the player to a Maryland swamp?",
+    "options": [
+      "Point Lookout",
+      "Broken Steel",
+      "The Pitt",
+      "Operation: Anchorage"
+    ],
+    "answer": "Point Lookout",
+    "explanation": "Point Lookout takes place in a coastal Maryland marshland.",
+    "source": "https://store.steampowered.com/app/22370/"
+  },
+  {
+    "level": "field",
+    "category": "Fallout 76",
+    "question": "Which real-world location appears in an Expedition featuring a boardwalk?",
+    "options": [
+      "Atlantic City",
+      "Boston",
+      "New York City",
+      "Miami"
+    ],
+    "answer": "Atlantic City",
+    "explanation": "The Atlantic City Expedition brings players to the famous boardwalk.",
+    "source": "https://fallout.bethesda.net/en-US/games/fallout-76/updates"
+  },
+  {
+    "level": "expert",
+    "category": "Fallout Timeline",
+    "question": "In what year of the Fallout timeline does the original Fallout take place?",
+    "options": [
+      "2161",
+      "2241",
+      "2277",
+      "2281"
+    ],
+    "answer": "2161",
+    "explanation": "The first Fallout is set in 2161, in Southern California.",
+    "source": "https://fallout.bethesda.net/en-US/news/fallout25-presents-the-fallout-timeline"
+  },
+  {
+    "level": "expert",
+    "category": "Fallout Timeline",
+    "question": "In what year does Fallout 2 begin?",
+    "options": [
+      "2241",
+      "2161",
+      "2277",
+      "2287"
+    ],
+    "answer": "2241",
+    "explanation": "The Chosen One starts their journey from Arroyo in 2241.",
+    "source": "https://fallout.bethesda.net/en-US/news/fallout25-presents-the-fallout-timeline"
+  },
+  {
+    "level": "expert",
+    "category": "Fallout Timeline",
+    "question": "In which year does Fallout: New Vegas take place?",
+    "options": [
+      "2281",
+      "2277",
+      "2287",
+      "2102"
+    ],
+    "answer": "2281",
+    "explanation": "The Courier’s Mojave adventure begins in 2281.",
+    "source": "https://fallout.bethesda.net/en-US/news/fallout25-presents-the-fallout-timeline"
+  },
+  {
+    "level": "expert",
+    "category": "Fallout Timeline",
+    "question": "In which year does the main post-war story of Fallout 4 begin?",
+    "options": [
+      "2287",
+      "2077",
+      "2277",
+      "2281"
+    ],
+    "answer": "2287",
+    "explanation": "After the opening in 2077, the main story resumes in 2287.",
+    "source": "https://fallout.bethesda.net/en-US/news/fallout25-presents-the-fallout-timeline"
+  },
+  {
+    "level": "expert",
+    "category": "Fallout 3 DLC",
+    "question": "Which expansion raises Fallout 3’s level cap to 30?",
+    "options": [
+      "Broken Steel",
+      "Point Lookout",
+      "Mothership Zeta",
+      "The Pitt"
+    ],
+    "answer": "Broken Steel",
+    "explanation": "Broken Steel raises the original cap and extends the main story.",
+    "source": "https://store.steampowered.com/app/22370/"
+  },
+  {
+    "level": "expert",
+    "category": "New Vegas DLC",
+    "question": "Which expansion brings the Courier to Zion National Park?",
+    "options": [
+      "Honest Hearts",
+      "Dead Money",
+      "Old World Blues",
+      "Lonesome Road"
+    ],
+    "answer": "Honest Hearts",
+    "explanation": "Honest Hearts takes the Courier into the wilderness of Utah’s Zion National Park.",
+    "source": "https://store.steampowered.com/dlc/22380?l=english"
+  },
+  {
+    "level": "expert",
+    "category": "New Vegas DLC",
+    "question": "Which expansion explores the Big Empty?",
+    "options": [
+      "Old World Blues",
+      "Honest Hearts",
+      "Dead Money",
+      "Lonesome Road"
+    ],
+    "answer": "Old World Blues",
+    "explanation": "Old World Blues takes place in the Big Empty, an area of strange experiments and technology.",
+    "source": "https://store.steampowered.com/dlc/22380?l=english"
+  },
+  {
+    "level": "expert",
+    "category": "New Vegas DLC",
+    "question": "Which expansion features the Divide and Ulysses?",
+    "options": [
+      "Lonesome Road",
+      "Honest Hearts",
+      "Old World Blues",
+      "Dead Money"
+    ],
+    "answer": "Lonesome Road",
+    "explanation": "Lonesome Road leads the Courier through the Divide to Ulysses.",
+    "source": "https://store.steampowered.com/dlc/22380?l=english"
+  },
+  {
+    "level": "expert",
+    "category": "Classic Fallout",
+    "question": "What terraforming device is sought in Fallout 2?",
+    "options": [
+      "G.E.C.K.",
+      "Pip-Boy",
+      "Stealth Boy",
+      "Water chip"
+    ],
+    "answer": "G.E.C.K.",
+    "explanation": "The G.E.C.K. is sought as a way to restore the struggling village of Arroyo.",
+    "source": "https://fallout.bethesda.net/en-US/news/fallout25-presents-the-fallout-timeline"
+  },
+  {
+    "level": "expert",
+    "category": "Fallout History",
+    "question": "Which spin-off focuses on squad tactics in the American Midwest?",
+    "options": [
+      "Fallout Tactics: Brotherhood of Steel",
+      "Fallout Shelter",
+      "Fallout: Brotherhood of Steel",
+      "Fallout 2"
+    ],
+    "answer": "Fallout Tactics: Brotherhood of Steel",
+    "explanation": "Fallout Tactics mixes squad-based turn-based and real-time gameplay.",
+    "source": "https://fallout.bethesda.net/en-US/news/fallout25-presents-the-fallout-timeline"
+  }
+];
+  const ROUND=10, levels={starter:3,field:4,expert:3};
+  const rankTable=[
+    [2,'Vault Rookie','Every survivor starts somewhere.'],
+    [4,'Wasteland Wanderer','You know your way around the ruins.'],
+    [6,'Field Scout','Your field knowledge is coming along.'],
+    [8,'Wasteland Veteran','You’ve logged plenty of miles in the wastes.'],
+    [9,'Lorekeeper','The archive could use your expertise.'],
+    [10,'Legend of the Wastes','A flawless transmission. Outstanding work!']
+  ];
+  const rankFor=n=>rankTable.find(r=>n<=r[0]);
+  const shuffle=a=>{
+    a=a.slice();
+    for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+    return a;
+  };
+  let round=[], answers=[], position=0, locked=false, prior=new Set(), best=null;
+  try{
+    const saved=localStorage.getItem('wbn-trivia-best-v1');
+    if(saved!==null && /^([0-9]|10)$/.test(saved))best=Number(saved);
+  }catch{}
+  const display=screen=>['intro','quiz','results'].forEach(n=>get('wtr-'+n).hidden=n!==screen);
+  const score=()=>answers.filter(a=>a.correct).length;
+  const safeSource=url=>typeof url==='string' && /^https:\/\//.test(url);
+  function bestText(){
+    get('wtr-best').hidden=best===null;
+    get('wtr-best').textContent=best===null?'':'PERSONAL BEST: '+best+' / '+ROUND+' — '+rankFor(best)[1];
+  }
+  function updateProgress(){
+    get('wtr-counter').textContent='QUESTION '+String(position+1).padStart(2,'0')+' / '+ROUND;
+    get('wtr-running-score').textContent='CORRECT: '+score();
+    const progress=get('wtr-progress');
+    progress.replaceChildren();
+    for(let i=0;i<ROUND;i++){
+      const segment=document.createElement('span');
+      if(answers[i])segment.className=answers[i].correct?'right':'wrong';
+      else if(i===position)segment.className='active';
+      progress.append(segment);
+    }
+  }
+  function newRound(){
+    // Avoid questions from the immediately previous round when possible.
+    const choose=(level,count)=>{
+      const pool=questionBank.filter(q=>q.level===level);
+      return [...shuffle(pool.filter(q=>!prior.has(q.question))),...shuffle(pool.filter(q=>prior.has(q.question)))].slice(0,count);
+    };
+    round=Object.entries(levels).flatMap(([level,count])=>shuffle(choose(level,count)));
+    if(round.length!==ROUND){get('wtr-best').hidden=false;get('wtr-best').textContent='Not enough questions in the database. Please report this issue.';return;}
+    prior=new Set(round.map(q=>q.question));
+    answers=[];position=0;locked=false;
+    get('wtr-share-text').hidden=true;get('wtr-copy-status').textContent='';
+    display('quiz');showQuestion();
+  }
+  function showQuestion(){
+    locked=false;
+    const q=round[position];
+    get('wtr-category').textContent=q.category+' // '+({starter:'Recruit',field:'Field',expert:'Expert'}[q.level]||q.level);
+    get('wtr-question').textContent=q.question;
+    get('wtr-feedback').hidden=true;get('wtr-next').hidden=true;
+    const options=get('wtr-options');options.replaceChildren();
+    shuffle(q.options).forEach((choice,i)=>{
+      const b=document.createElement('button');b.type='button';b.className='wtr-option';
+      const letter=document.createElement('span');letter.className='wtr-letter';letter.textContent='ABCD'[i]+'.';
+      const label=document.createElement('span');label.textContent=choice;
+      b.append(letter,label);b.dataset.answer=choice;
+      b.addEventListener('click',()=>answer(choice,b));
+      options.append(b);
+    });
+    updateProgress();get('wtr-question').focus();
+  }
+  function answer(choice,selected){
+    if(locked || get('wtr-quiz').hidden)return;
+    locked=true;
+    const q=round[position],correct=choice===q.answer;
+    answers.push({q,choice,correct});
+    for(const b of get('wtr-options').querySelectorAll('button')){
+      b.disabled=true;
+      if(b.dataset.answer===q.answer){b.classList.add('correct');b.lastElementChild.textContent+=' ✓';}
+      else if(b===selected){b.classList.add('incorrect');b.lastElementChild.textContent+=' ✕';}
+    }
+    get('wtr-verdict').textContent=correct?'✓ CORRECT — SIGNAL VERIFIED':'✕ INCORRECT — CORRECT ANSWER: '+q.answer;
+    get('wtr-explanation').textContent=q.explanation;
+    const link=get('wtr-source');link.hidden=!safeSource(q.source);if(!link.hidden)link.href=q.source;
+    get('wtr-feedback').hidden=false;
+    get('wtr-next').textContent=position===ROUND-1?'VIEW RESULTS →':'NEXT QUESTION →';
+    get('wtr-next').hidden=false;updateProgress();get('wtr-next').focus();
+  }
+  function finish(){
+    const n=score(),rank=rankFor(n);
+    get('wtr-rank').textContent=rank[1].toUpperCase();get('wtr-score').textContent=n+' / '+ROUND;get('wtr-rank-message').textContent=rank[2];
+    if(best===null||n>best){best=n;try{localStorage.setItem('wbn-trivia-best-v1',String(n));}catch{}}
+    get('wtr-result-best').textContent='PERSONAL BEST ON THIS BROWSER: '+best+' / '+ROUND;
+    const list=get('wtr-review');list.replaceChildren();
+    for(const a of answers){
+      const li=document.createElement('li'),heading=document.createElement('strong'),details=document.createElement('p'),explain=document.createElement('p');
+      heading.textContent=(a.correct?'✓ ':'✕ ')+a.q.question;
+      details.textContent=(a.correct?'Your answer: ':'You answered: ')+a.choice+(a.correct?'':' • Correct: '+a.q.answer);
+      explain.textContent=a.q.explanation;
+      li.append(heading,details,explain);
+      if(safeSource(a.q.source)){const link=document.createElement('a');link.href=a.q.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Field reference ↗';li.append(link);}
+      list.append(li);
+    }
+    display('results');get('wtr-result-title').focus();bestText();
+  }
+  get('wtr-start').addEventListener('click',newRound);
+  get('wtr-replay').addEventListener('click',newRound);
+  get('wtr-next').addEventListener('click',()=>{if(!locked)return;if(position===ROUND-1)finish();else{position++;showQuestion();}});
+  get('wtr-cancel').addEventListener('click',()=>{if(!confirm('Exit this assessment? Your current round will be lost.'))return;display('intro');bestText();get('wtr-start').focus();});
+  get('wtr-copy').addEventListener('click',async()=>{
+    const n=score();
+    const result='WASTELAND KNOWLEDGE ASSESSMENT\nThe Fallout Roundtable • WBN 1400 AM\nRank: '+rankFor(n)[1]+'\nScore: '+n+'/'+ROUND+'\nCan you beat my score? Take the challenge: '+location.href.split('#')[0];
+    const area=get('wtr-share-text');area.value=result;area.hidden=false;
+    try{await navigator.clipboard.writeText(result);get('wtr-copy-status').textContent='RESULTS COPIED — ready to share.';}
+    catch{area.focus();area.select();get('wtr-copy-status').textContent='Select and copy your results above.';}
+  });
+  bestText();display('intro');
+})();
+</script>
     </section>
     <section class="wt-content wt-restricted" id="wt-classified" data-panel="classified" hidden="">
       <h2 class="anchored">Classified Files</h2>
